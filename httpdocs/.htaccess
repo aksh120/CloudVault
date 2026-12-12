@@ -1,0 +1,43 @@
+# CloudVault — Public Web Root Security & Routing
+Options -Indexes -MultiViews
+ServerSignature Off
+
+<IfModule mod_headers.c>
+    Header always set X-Frame-Options "DENY"
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    Header always set Permissions-Policy "geolocation=(), microphone=(), camera=()"
+</IfModule>
+
+# Block access to hidden files and sensitive extensions
+<FilesMatch "^\.(?!well-known)|(\.(bak|config|sql|fla|psd|ini|log|sh|inc|swp|dist|json|jsonl|lock|md))$">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>
+
+# Prevent PHP execution inside assets
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    RewriteRule ^assets/.*\.(php|phtml|php[3-8]|phar)$ - [F,L,NC]
+
+    # Clean URLs for sharing & embeds (optional; query-string URLs also work)
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule ^s/([A-Za-z0-9_-]+)/?$ share.php?token=$1 [L,QSA]
+
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule ^d/([A-Za-z0-9_-]+)/?$ download.php?token=$1 [L,QSA]
+
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule ^e/([A-Za-z0-9_-]+)/?$ embed.php?token=$1 [L,QSA]
+</IfModule>
+
+ErrorDocument 404 /404.php

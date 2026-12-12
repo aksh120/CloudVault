@@ -8,4 +8,5 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+- Phase 01 Foundation: Directory structure, `.htaccess` protections, `bootstrap.php`, `Config`, `Environment`, `JsonStore` (atomic writes + `flock()` + `.bak` recovery), `Logger` (JSONL), `Security`, `Validator`, `Response`, `Router`, `View`, `scripts/lint.php`, and unit tests.
 - Initial project architecture, master plan (`plan.md`), task tracker (`task.md`), development roadmap (`phases.md`), agent instructions (`AGENTS.md`), and documentation suite.
