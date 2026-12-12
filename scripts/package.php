@@ -20,13 +20,14 @@ $excludePrefixes = [
 
 $excludeGlobs = [
     '#^private/data/(metadata|folders|shares|locks|rate-limits)/.+#',
-    '#^private/storage/(users|temporary|trash|thumbnails|zip-cache)/.(?!gitkeep$)#',
-    '#^private/logs/.+\.(log|jsonl)$#',
-    '#^private/backups/.+\.(zip|json)$#',
+    '#^private/storage/(users|temporary|trash|thumbnails|zip-cache)/.+#',
+    '#^private/logs/.+#',
+    '#^private/backups/.+#',
     '#^httpdocs/assets/images/custom-.+#',
+    '#(^|/)\.gitkeep$#',
 ];
 
-$includeRoots = ['httpdocs', 'private', 'README.md', 'INSTALL.md', 'DEPLOYMENT.md', 'SECURITY.md', 'CHANGELOG.md'];
+$includeRoots = ['httpdocs', 'private'];
 
 function collectPackageFiles(string $root, array $includeRoots, array $excludePrefixes, array $excludeGlobs): array
 {
