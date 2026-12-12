@@ -8,6 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+- Phase 05 File Upload: `QuotaService` (atomic user + global capacity reservation), `UploadService` (500 MiB cap, MIME/extension validation, duplicate handling, random `.bin` storage), `api/upload.php`, `assets/js/uploader.js` (queued XHR uploader with speed/ETA/cancel/retry), and `UploadTest`.
 - Phase 04 UI/UX System: Dark & Light Glassmorphism CSS (`theme.css`, `layout.css`, `components.css`), vanilla JS UI engine (`app.js`), local Lucide-style SVG icons (`Icons.php`), shared layout shell, landing page (`index.php`), and `404.php`.
 - Phase 03 Authentication: `AuthService`, `RateLimiter`, `AuthMiddleware`, `login.php`, `register.php`, `logout.php`, `profile.php`, `api/profile.php`, and `AuthTest`.
 - Phase 02 Installer: `InstallerService` with token-authorized first-admin setup, JSON store initialization, `config.php` generation, `install.lock`, and `httpdocs/install.php` wizard.
