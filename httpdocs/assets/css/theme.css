@@ -1,0 +1,82 @@
+:root {
+  --bg-primary: #0C0B15;
+  --bg-secondary: #171223;
+  --bg-elevated: rgba(23, 18, 35, 0.76);
+  --bg-glass: rgba(255, 255, 255, 0.04);
+  --bg-glass-hover: rgba(255, 255, 255, 0.08);
+  --accent-primary: #8B5CF6;
+  --accent-secondary: #6366F1;
+  --accent-highlight: #A78BFA;
+  --text-primary: #F8FAFC;
+  --text-secondary: #CBD5E1;
+  --text-muted: #94A3B8;
+  --border-subtle: rgba(167, 139, 250, 0.18);
+  --border-strong: rgba(167, 139, 250, 0.35);
+  --success: #10B981;
+  --warning: #F59E0B;
+  --danger: #EF4444;
+  --info: #38BDF8;
+  --shadow-glass: 0 18px 45px rgba(0, 0, 0, 0.45);
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-xl: 24px;
+  --font-display: 'Space Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: ui-monospace, 'Cascadia Code', 'Fira Code', monospace;
+  --sidebar-width: 260px;
+  --topbar-height: 68px;
+  --transition: 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[data-theme="light"] {
+  --bg-primary: #F4F3FA;
+  --bg-secondary: #FFFFFF;
+  --bg-elevated: rgba(255, 255, 255, 0.85);
+  --bg-glass: rgba(15, 23, 42, 0.03);
+  --bg-glass-hover: rgba(139, 92, 246, 0.08);
+  --text-primary: #0F172A;
+  --text-secondary: #334155;
+  --text-muted: #64748B;
+  --border-subtle: rgba(99, 102, 241, 0.16);
+  --border-strong: rgba(139, 92, 246, 0.35);
+  --shadow-glass: 0 14px 36px rgba(15, 23, 42, 0.08);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  font-family: var(--font-sans);
+  background:
+    radial-gradient(circle at 85% 10%, rgba(99, 102, 241, 0.16), transparent 42%),
+    radial-gradient(circle at 12% 90%, rgba(139, 92, 246, 0.14), transparent 45%),
+    var(--bg-primary);
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+  line-height: 1.5;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+
+a { color: var(--accent-highlight); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+:focus-visible {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
