@@ -26,20 +26,20 @@ $csrf = Security::csrfToken();
 ob_start();
 ?>
 <?php if ($msg): ?><div class="alert alert-success"><?= Security::e($msg) ?></div><?php endif; ?>
-<div class="glass-card" style="max-width:560px;">
-    <h3 style="margin-bottom:16px;">Workspace Preferences</h3>
+<div class="glass-card" style="max-width:520px;">
+    <h2 style="font-size:1rem;margin-bottom:16px;">Workspace preferences</h2>
     <form method="post">
         <input type="hidden" name="csrf_token" value="<?= Security::e($csrf) ?>">
         <div class="field">
             <label for="theme">Theme</label>
             <select id="theme" name="theme" class="select">
-                <option value="dark" <?= ($user['theme'] ?? 'dark') === 'dark' ? 'selected' : '' ?>>Dark Glassmorphism</option>
-                <option value="light" <?= ($user['theme'] ?? 'dark') === 'light' ? 'selected' : '' ?>>Light Glassmorphism</option>
+                <option value="dark" <?= ($user['theme'] ?? 'dark') === 'dark' ? 'selected' : '' ?>>Dark</option>
+                <option value="light" <?= ($user['theme'] ?? 'dark') === 'light' ? 'selected' : '' ?>>Light</option>
             </select>
         </div>
-        <div style="display:flex;gap:10px;">
-            <button type="submit" class="btn btn-primary">Save Preferences</button>
-            <a href="/profile.php" class="btn btn-ghost">Account &amp; Password</a>
+        <div style="display:flex;gap:12px;">
+            <button type="submit" class="btn btn-primary">Save preferences</button>
+            <a href="/profile.php" class="btn btn-ghost">Account and password</a>
         </div>
     </form>
 </div>

@@ -9,24 +9,22 @@ use CloudVault\ShareService;
 use CloudVault\View;
 
 $user = AuthMiddleware::requireAuth();
-$pageTitle = 'Shared Files';
+$pageTitle = 'Shared links';
 $activeNav = 'shared';
 $shares = ShareService::listByUser($user['id']);
 
 ob_start();
 ?>
 <div class="glass-card">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
-        <div>
-            <h3>Active &amp; Past Share Links</h3>
-            <p style="margin:4px 0 0;color:var(--text-muted);font-size:0.88rem;">Manage tokens, custom aliases, expiration, and one-time links.</p>
-        </div>
+    <div style="margin-bottom:16px;">
+        <h2 style="font-size:1rem;">Active and past share links</h2>
+        <p style="margin:4px 0 0;color:var(--text-muted);font-size:0.875rem;">Manage tokens, custom aliases, expiration, and one-time links.</p>
     </div>
 
     <?php if (empty($shares)): ?>
         <div class="empty-state">
-            <h3>No shared links yet</h3>
-            <p>Share any file from <a href="/files.php">My Files</a> to generate a secure link or QR code.</p>
+            <h3>No shared links</h3>
+            <p>Share any file from <a href="/files.php">My files</a> to generate a link or QR code.</p>
         </div>
     <?php else: ?>
         <div class="table-wrap">
@@ -34,7 +32,7 @@ ob_start();
                 <thead>
                     <tr>
                         <th>File</th>
-                        <th>Link / Alias</th>
+                        <th>Link / alias</th>
                         <th>Protection</th>
                         <th>Downloads</th>
                         <th>Status</th>
@@ -49,14 +47,17 @@ ob_start();
                         $badge = $status === 'Active' ? 'badge-success' : 'badge-danger';
                     ?>
                     <tr>
-                        <td><strong><?= Security::e($s['file_name']) ?></strong></td>
-                        <td><a href="<?= Security::e($s['share_url']) ?>" target="_blank"><?= Security::e($s['alias'] ?: substr((string) $s['token'], 0, 12) . '...') ?></a></td>
-                        <td>
-                            <?= !empty($s['has_password']) ? '<span class="badge">Password</span>' : '' ?>
-                            <?= !empty($s['one_time']) ? '<span class="badge badge-warning">One-Time</span>' : '' ?>
-                            <?= empty($s['has_password']) && empty($s['one_time']) ? '<span style="color:var(--text-muted);">Public</span>' : '' ?>
+                        <td style="font-weight:500;"><?= Security::e($s['file_name']) ?></td>
+                        <td class="mono-meta"><a href="<?= Security::e($s['share_url']) ?>" target="_blank"><?= Security::e($s['alias'] ?: substr((string) $s['token'], 0, 12) . '...') ?></a></td>
+                        <td class="mono-meta">
+                            <?php
+                                $prot = [];
+                                if (!empty($s['has_password'])) $prot[] = 'Password';
+                                if (!empty($s['one_time'])) $prot[] = 'One-time';
+                                echo Security::e($prot ? implode(' · ', $prot) : 'Public');
+                            ?>
                         </td>
-                        <td><?= (int) $s['download_count'] ?></td>
+                        <td class="mono-meta" style="color:var(--text-primary);"><?= (int) $s['download_count'] ?></td>
                         <td><span class="badge <?= $badge ?>"><?= Security::e($status) ?></span></td>
                         <td>
                             <?php if ($status === 'Active'): ?>
@@ -73,7 +74,7 @@ ob_start();
 <script>
 document.querySelectorAll('.cv-revoke-share').forEach((btn) => {
   btn.onclick = async () => {
-    if (!await window.CloudVault.confirmDialog('Revoke Link', 'Anyone with this link will immediately lose access.')) return;
+    if (!await window.CloudVault.confirmDialog('Revoke link', 'Anyone with this link will immediately lose access.')) return;
     try {
       await window.CloudVault.api('/api/share.php', { method: 'POST', body: { action: 'revoke', share_id: btn.dataset.id } });
       window.location.reload();

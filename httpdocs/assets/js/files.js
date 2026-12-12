@@ -107,23 +107,25 @@
     `;
   }
 
+  const folderIconSvg = '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg>';
+
   function renderCard(type, item) {
     const key = `${type}:${item.id}`;
     const isSel = selected.has(key);
     const name = type === 'folder' ? item.name : item.original_name;
     const isImg = type === 'file' && ['jpg', 'jpeg', 'png', 'gif', 'webp'].includes((item.extension || '').toLowerCase());
     const thumb = type === 'folder'
-      ? '<span style="font-size:2rem;">📁</span>'
-      : (isImg ? `<img src="/preview.php?file=${encodeURIComponent(item.id)}&raw=1" alt="">` : `<span class="badge">${window.CloudVault.escapeHtml((item.extension || 'FILE').toUpperCase())}</span>`);
+      ? '<svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg>'
+      : (isImg ? `<img src="/preview.php?file=${encodeURIComponent(item.id)}&raw=1" alt="">` : `<span class="mono-meta" style="font-weight:500;">${window.CloudVault.escapeHtml((item.extension || 'FILE').toUpperCase())}</span>`);
 
     return `
       <div class="file-card ${isSel ? 'selected' : ''}">
         <div style="display:flex;justify-content:space-between;align-items:center;">
           <input type="checkbox" class="cv-sel" data-type="${type}" data-id="${item.id}" ${isSel ? 'checked' : ''}>
-          <span style="font-size:0.75rem;color:var(--text-muted);">${type === 'folder' ? 'Folder' : window.CloudVault.formatBytes(item.size)}</span>
+          <span class="mono-meta" style="font-size:0.75rem;">${type === 'folder' ? 'Folder' : window.CloudVault.formatBytes(item.size)}</span>
         </div>
         <div class="file-thumb ${type === 'folder' ? 'cv-open-folder' : ''}" data-id="${item.id}" style="${type === 'folder' ? 'cursor:pointer;' : ''}">${thumb}</div>
-        <div style="font-weight:600;font-size:0.9rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" title="${window.CloudVault.escapeHtml(name)}">${window.CloudVault.escapeHtml(name)}</div>
+        <div style="font-weight:500;font-size:0.875rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" title="${window.CloudVault.escapeHtml(name)}">${window.CloudVault.escapeHtml(name)}</div>
         <div style="display:flex;flex-wrap:wrap;gap:6px;">${itemActionsHtml(type, item)}</div>
       </div>
     `;
@@ -136,9 +138,9 @@
     return `
       <tr>
         <td><input type="checkbox" class="cv-sel" data-type="${type}" data-id="${item.id}" ${isSel ? 'checked' : ''}></td>
-        <td>${type === 'folder' ? `<a href="#" class="cv-open-folder" data-id="${item.id}">📁 ${window.CloudVault.escapeHtml(name)}</a>` : window.CloudVault.escapeHtml(name)}</td>
-        <td>${type === 'folder' ? '--' : window.CloudVault.formatBytes(item.size)}</td>
-        <td style="color:var(--text-muted);font-size:0.82rem;">${window.CloudVault.escapeHtml((item.updated_at || '').slice(0, 10))}</td>
+        <td>${type === 'folder' ? `<a href="#" class="cv-open-folder" data-id="${item.id}" style="display:inline-flex;align-items:center;gap:8px;color:var(--text-primary);">${folderIconSvg}<span>${window.CloudVault.escapeHtml(name)}</span></a>` : window.CloudVault.escapeHtml(name)}</td>
+        <td class="mono-meta">${type === 'folder' ? '--' : window.CloudVault.formatBytes(item.size)}</td>
+        <td class="mono-meta">${window.CloudVault.escapeHtml((item.updated_at || '').slice(0, 10))}</td>
         <td><div style="display:flex;gap:6px;flex-wrap:wrap;">${itemActionsHtml(type, item)}</div></td>
       </tr>
     `;

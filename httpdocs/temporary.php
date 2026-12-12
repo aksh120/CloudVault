@@ -5,29 +5,29 @@ require_once dirname(__DIR__) . '/private/includes/bootstrap.php';
 
 use CloudVault\AuthMiddleware;
 use CloudVault\Environment;
-use CloudVault\FileService;
 use CloudVault\Icons;
 use CloudVault\Security;
 use CloudVault\TemporaryService;
+use CloudVault\FileService;
 use CloudVault\View;
 
 $user = AuthMiddleware::requireAuth();
 TemporaryService::purgeExpired($user['id']);
 
-$pageTitle = 'Temporary Files';
+$pageTitle = 'Temporary drops';
 $activeNav = 'temporary';
 $extraScripts = ['/assets/js/uploader.js'];
 $tempFiles = FileService::list($user['id'], ['is_temporary' => true, 'trashed' => false]);
 
 ob_start();
 ?>
-<div class="glass-card" style="margin-bottom:20px;">
-    <h3 style="margin-bottom:6px;">Upload Temporary File</h3>
-    <p style="margin:0 0 16px;color:var(--text-muted);font-size:0.9rem;">Temporary files are automatically deleted when their expiration timer reaches zero.</p>
+<div class="glass-card" style="margin-bottom:16px;padding:20px;">
+    <h2 style="font-size:1rem;margin-bottom:4px;">Upload temporary file</h2>
+    <p style="margin:0 0 16px;color:var(--text-muted);font-size:0.875rem;">Temporary files are deleted automatically once their expiration timer reaches zero.</p>
 
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:14px;">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:16px;">
         <div class="field" style="margin:0;">
-            <label for="cv-temp-expiry">Expiration Preset</label>
+            <label for="cv-temp-expiry">Expiration preset</label>
             <select id="cv-temp-expiry" class="select">
                 <option value="1">1 hour</option>
                 <option value="3">3 hours</option>
@@ -41,43 +41,43 @@ ob_start();
             </select>
         </div>
         <div class="field" id="cv-custom-exp-wrap" style="margin:0;display:none;">
-            <label for="cv-temp-custom">Custom Expiration (UTC/Local)</label>
+            <label for="cv-temp-custom">Custom expiration</label>
             <input id="cv-temp-custom" class="input" type="datetime-local">
         </div>
         <div style="display:flex;align-items:flex-end;">
             <label class="btn btn-primary" style="width:100%;cursor:pointer;">
-                <?= Icons::svg('upload', 16) ?><span>Select Temporary Files</span>
+                <?= Icons::svg('upload', 16) ?><span>Select temporary files</span>
                 <input id="cv-temp-input" type="file" multiple hidden>
             </label>
         </div>
     </div>
 
-    <div id="cv-temp-drop" style="border:1px dashed var(--border-strong);border-radius:14px;padding:18px;text-align:center;color:var(--text-muted);font-size:0.88rem;">
-        Drag and drop temporary files here
+    <div id="cv-temp-drop" style="border:1px dashed var(--border-strong);border-radius:8px;padding:16px;text-align:center;color:var(--text-muted);font-size:0.875rem;">
+        Drop temporary files here
     </div>
     <div id="cv-temp-queue" style="margin-top:12px;"></div>
 </div>
 
 <div class="glass-card">
-    <h3 style="margin-bottom:14px;">Active Temporary Files</h3>
+    <h2 style="font-size:1rem;margin-bottom:16px;">Active temporary files</h2>
     <?php if (empty($tempFiles)): ?>
         <div class="empty-state">
             <h3>No active temporary files</h3>
-            <p>Uploaded temporary drops will appear here with live expiration countdowns.</p>
+            <p>Uploaded temporary drops appear here with live expiration countdowns.</p>
         </div>
     <?php else: ?>
         <div class="table-wrap">
             <table class="table">
-                <thead><tr><th>Name</th><th>Size</th><th>Expires In</th><th>Actions</th></tr></thead>
+                <thead><tr><th>Name</th><th>Size</th><th>Expires in</th><th>Actions</th></tr></thead>
                 <tbody>
                 <?php foreach ($tempFiles as $f): ?>
                     <tr>
-                        <td><strong><?= Security::e($f['original_name']) ?></strong></td>
-                        <td><?= Security::e(Environment::formatBytes((int) $f['size'])) ?></td>
-                        <td><span class="badge badge-warning cv-countdown" data-expires="<?= Security::e((string) $f['expires_at']) ?>">Calculating...</span></td>
+                        <td style="font-weight:500;"><?= Security::e($f['original_name']) ?></td>
+                        <td class="mono-meta"><?= Security::e(Environment::formatBytes((int) $f['size'])) ?></td>
+                        <td><span class="badge badge-warning cv-countdown" data-expires="<?= Security::e((string) $f['expires_at']) ?>">Calculating</span></td>
                         <td style="display:flex;gap:8px;">
-                            <button class="btn btn-sm btn-ghost cv-temp-share" data-id="<?= Security::e($f['id']) ?>" data-one-time="0">Share Link</button>
-                            <button class="btn btn-sm btn-ghost cv-temp-share" data-id="<?= Security::e($f['id']) ?>" data-one-time="1">1x Share</button>
+                            <button class="btn btn-sm btn-ghost cv-temp-share" data-id="<?= Security::e($f['id']) ?>" data-one-time="0">Share link</button>
+                            <button class="btn btn-sm btn-ghost cv-temp-share" data-id="<?= Security::e($f['id']) ?>" data-one-time="1">1x link</button>
                             <button class="btn btn-sm btn-danger cv-temp-del" data-id="<?= Security::e($f['id']) ?>">Delete</button>
                         </td>
                     </tr>
@@ -136,7 +136,7 @@ document.addEventListener('DOMContentLoaded', () => {
           method: 'POST',
           body: { action: 'create', file_id: btn.dataset.id, one_time: btn.dataset.oneTime === '1', expires_hours: 24 },
         });
-        window.CloudVault.openModal('Temporary Share Link', `<p>Share URL:</p><input class="input" value="${window.CloudVault.escapeHtml(res.data.share.share_url)}" readonly onclick="this.select()">`);
+        window.CloudVault.openModal('Temporary share link', `<p style="color:var(--text-secondary);margin:0 0 8px;">Share URL</p><input class="input" value="${window.CloudVault.escapeHtml(res.data.share.share_url)}" readonly onclick="this.select()">`);
       } catch (e) { window.CloudVault.toast(e.message, 'error'); }
     };
   });

@@ -13,15 +13,15 @@ $extraScripts = ['/assets/js/files.js'];
 
 ob_start();
 ?>
-<div class="glass-card" style="margin-bottom:18px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+<div class="glass-card" style="margin-bottom:16px;padding:16px 24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
     <div>
-        <h3 style="margin-bottom:4px;">Trash</h3>
-        <p style="margin:0;color:var(--text-muted);font-size:0.9rem;">Items in Trash count toward your quota until permanently deleted.</p>
+        <h2 style="font-size:1rem;margin-bottom:4px;">Trash</h2>
+        <p style="margin:0;color:var(--text-muted);font-size:0.875rem;">Items in Trash count toward your storage quota until permanently deleted.</p>
     </div>
     <div id="cv-bulk-bar" style="display:none;gap:8px;align-items:center;">
-        <span id="cv-bulk-count" style="font-weight:600;"></span>
-        <button type="button" id="cv-bulk-restore" class="btn btn-sm btn-primary">Restore Selected</button>
-        <button type="button" id="cv-bulk-purge" class="btn btn-sm btn-danger">Delete Permanently</button>
+        <span id="cv-bulk-count" class="mono-meta" style="color:var(--text-primary);"></span>
+        <button type="button" id="cv-bulk-restore" class="btn btn-sm btn-primary">Restore selected</button>
+        <button type="button" id="cv-bulk-purge" class="btn btn-sm btn-danger">Delete permanently</button>
     </div>
 </div>
 <div id="cv-file-container" data-folder-id="" data-mode="trash"></div>
