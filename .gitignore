@@ -41,6 +41,14 @@
 /*.zip
 /tests/.tmp/
 
+# Development & AI tracking markdown files (hidden from Git)
+/AGENTS.md
+/plan.md
+/task.md
+/phases.md
+/progress.md
+/TESTING.md
+
 # OS & IDE files
 .DS_Store
 Thumbs.db
