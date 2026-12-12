@@ -69,7 +69,7 @@ $csrf = Security::csrfToken();
     <div class="glass-card" style="max-width:400px;width:100%;">
         <div style="margin-bottom:24px;">
             <a href="/" style="display:inline-block;margin-bottom:16px;">
-                <img src="<?= Security::e($wordmark) ?>" alt="<?= Security::e($appName) ?>" style="height:28px;width:auto;border-radius:6px;display:block;">
+                <img src="<?= Security::e($wordmark) ?>" alt="<?= Security::e($appName) ?>" style="height:40px;width:auto;display:block;">
             </a>
             <h1 style="font-size:1.375rem;">Create account</h1>
             <p style="color:var(--text-muted);margin:4px 0 0;font-size:0.875rem;">Register on <?= Security::e($appName) ?></p>

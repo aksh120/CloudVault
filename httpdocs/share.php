@@ -66,7 +66,7 @@ $csrf = Security::csrfToken();
 <div class="glass-card" style="max-width:480px;width:100%;">
     <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;padding-bottom:16px;border-bottom:1px solid var(--border-subtle);">
         <a href="/" style="display:inline-block;">
-            <img src="<?= Security::e($wordmark) ?>" alt="<?= Security::e($appName) ?>" style="height:26px;width:auto;border-radius:6px;display:block;">
+            <img src="<?= Security::e($wordmark) ?>" alt="<?= Security::e($appName) ?>" style="height:36px;width:auto;display:block;">
         </a>
         <span class="mono-meta">Transfer</span>
     </div>

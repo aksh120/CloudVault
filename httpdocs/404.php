@@ -27,7 +27,7 @@ $wordmark = Branding::wordmark($settings);
 <body style="display:grid;place-items:center;min-height:100vh;padding:24px;">
     <div class="glass-card" style="max-width:420px;width:100%;">
         <a href="/" style="display:inline-block;margin-bottom:16px;">
-            <img src="<?= Security::e($wordmark) ?>" alt="<?= Security::e($appName) ?>" style="height:28px;width:auto;border-radius:6px;display:block;">
+            <img src="<?= Security::e($wordmark) ?>" alt="<?= Security::e($appName) ?>" style="height:40px;width:auto;display:block;">
         </a>
         <div class="mono-meta" style="margin-bottom:8px;">404 &middot; Not found</div>
         <h1 style="font-size:1.375rem;margin-bottom:8px;">Page not found</h1>

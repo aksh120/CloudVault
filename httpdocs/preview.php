@@ -89,7 +89,7 @@ $rawQuery = !empty($_GET['file'])
 <div style="max-width:1080px;margin:0 auto;">
     <div style="margin-bottom:16px;">
         <a href="/" style="display:inline-block;">
-            <img src="<?= Security::e($wordmark) ?>" alt="CloudVault" style="height:26px;width:auto;border-radius:6px;display:block;">
+            <img src="<?= Security::e($wordmark) ?>" alt="CloudVault" style="height:36px;width:auto;display:block;">
         </a>
     </div>
     <div class="glass-card" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;margin-bottom:16px;padding:16px 24px;">

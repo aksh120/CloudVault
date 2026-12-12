@@ -97,7 +97,7 @@ $wordmark = Branding::wordmark($settings);
 <body>
     <header class="site-header">
         <a href="/" class="brand-row" style="text-decoration:none;">
-            <img src="<?= Security::e($wordmark) ?>" alt="<?= Security::e($appName) ?>" style="height:32px;width:auto;border-radius:6px;display:block;">
+            <img src="<?= Security::e($wordmark) ?>" alt="<?= Security::e($appName) ?>" style="height:48px;width:auto;display:block;">
         </a>
         <div class="header-actions">
             <a href="/login" class="header-link">Sign in</a>

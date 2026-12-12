@@ -27,7 +27,7 @@ if (InstallerService::isLocked()) {
     </head>
     <body style="display:grid;place-items:center;min-height:100vh;padding:24px;">
         <div class="glass-card" style="max-width:440px;width:100%;">
-            <img src="<?= Security::e($wordmark) ?>" alt="CloudVault" style="height:32px;width:auto;border-radius:6px;margin-bottom:16px;display:block;">
+            <img src="<?= Security::e($wordmark) ?>" alt="CloudVault" style="height:44px;width:auto;border-radius:6px;margin-bottom:16px;display:block;">
             <div class="mono-meta" style="margin-bottom:8px;">403 &middot; Locked</div>
             <h1 style="font-size:1.375rem;margin-bottom:8px;">Installation locked</h1>
             <p style="color:var(--text-secondary);margin:0 0 24px;font-size:0.9375rem;">CloudVault is already installed and the setup wizard has been disabled.</p>
@@ -91,10 +91,10 @@ $csrf = Security::csrfToken();
 <div class="inst-wrap">
     <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:24px;">
         <div>
-            <img src="<?= Security::e($wordmark) ?>" alt="CloudVault" style="height:36px;width:auto;border-radius:6px;display:block;margin-bottom:8px;">
+            <img src="<?= Security::e($wordmark) ?>" alt="CloudVault" style="height:56px;width:auto;display:block;margin-bottom:8px;">
             <div class="mono-meta">Zero-database setup wizard</div>
         </div>
-        <img src="<?= Security::e(Branding::DEFAULT_ICON) ?>" alt="CloudVault Icon" style="height:44px;width:44px;border-radius:10px;border:1px solid var(--border-subtle);">
+        <img src="<?= Security::e(Branding::DEFAULT_ICON) ?>" alt="CloudVault Icon" style="height:48px;width:auto;object-fit:contain;padding:6px;border-radius:10px;border:1px solid var(--border-subtle);background:var(--bg-elevated);">
     </div>
 
     <?php if ($installed): ?>
