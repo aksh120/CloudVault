@@ -16,16 +16,16 @@ $theme = (string) ($settings['default_theme'] ?? 'dark');
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>404 Not Found — <?= Security::e($appName) ?></title>
+    <title>404 — <?= Security::e($appName) ?></title>
     <link rel="stylesheet" href="/assets/css/theme.css">
     <link rel="stylesheet" href="/assets/css/components.css">
 </head>
 <body style="display:grid;place-items:center;min-height:100vh;padding:24px;">
-    <div class="glass-card" style="max-width:460px;width:100%;text-align:center;">
-        <span class="badge badge-danger" style="margin-bottom:12px;">404</span>
-        <h1 style="margin-bottom:10px;">Page Not Found</h1>
-        <p style="color:var(--text-muted);margin:0 0 24px;">The requested file, link, or page does not exist or has expired.</p>
-        <a href="/" class="btn btn-primary">Return Home</a>
+    <div class="glass-card" style="max-width:420px;width:100%;">
+        <div class="mono-meta" style="margin-bottom:8px;">404 &middot; Not found</div>
+        <h1 style="font-size:1.375rem;margin-bottom:8px;">Page not found</h1>
+        <p style="color:var(--text-secondary);margin:0 0 24px;font-size:0.9375rem;">The requested file, share link, or page does not exist or has expired.</p>
+        <a href="/" class="btn btn-primary">Return home</a>
     </div>
 </body>
 </html>

@@ -25,7 +25,7 @@ $success = null;
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if (!Security::verifyCsrf($_POST['csrf_token'] ?? null)) {
-        $error = 'Invalid security token. Please try again.';
+        $error = 'Invalid security token. Try again.';
     } else {
         $password = (string) ($_POST['password'] ?? '');
         $confirm = (string) ($_POST['password_confirm'] ?? '');
@@ -58,23 +58,23 @@ $csrf = Security::csrfToken();
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Create Account — <?= Security::e($appName) ?></title>
+    <title>Create account — <?= Security::e($appName) ?></title>
     <link rel="stylesheet" href="/assets/css/theme.css">
     <link rel="stylesheet" href="/assets/css/components.css">
 </head>
 <body style="display:grid;place-items:center;min-height:100vh;padding:24px;">
-    <div class="glass-card" style="max-width:440px;width:100%;">
-        <div style="text-align:center;margin-bottom:24px;">
-            <div style="width:46px;height:46px;border-radius:14px;background:linear-gradient(135deg,#8B5CF6,#6366F1);display:inline-grid;place-items:center;color:#fff;margin-bottom:12px;">
-                <?= Icons::svg('cloud', 22) ?>
-            </div>
-            <h1>Create Account</h1>
-            <p style="color:var(--text-muted);margin:6px 0 0;">Join <?= Security::e($appName) ?></p>
+    <div class="glass-card" style="max-width:400px;width:100%;">
+        <div style="margin-bottom:24px;">
+            <a href="/" style="display:inline-flex;align-items:center;gap:8px;color:var(--text-secondary);font-size:0.875rem;margin-bottom:16px;">
+                <?= Icons::svg('cloud', 16) ?><span><?= Security::e($appName) ?></span>
+            </a>
+            <h1 style="font-size:1.375rem;">Create account</h1>
+            <p style="color:var(--text-muted);margin:4px 0 0;font-size:0.875rem;">Register on <?= Security::e($appName) ?></p>
         </div>
 
         <?php if (!$regEnabled): ?>
             <div class="alert alert-error">Public registration is currently disabled by the administrator.</div>
-            <a href="/login.php" class="btn btn-primary" style="width:100%;">Back to Sign In</a>
+            <a href="/login.php" class="btn btn-primary" style="width:100%;">Back to sign in</a>
         <?php else: ?>
             <?php if ($error !== null): ?><div class="alert alert-error"><?= Security::e($error) ?></div><?php endif; ?>
             <?php if ($success !== null): ?><div class="alert alert-success"><?= Security::e($success) ?></div><?php endif; ?>
@@ -86,21 +86,21 @@ $csrf = Security::csrfToken();
                     <input class="input" id="username" name="username" type="text" value="<?= Security::e($_POST['username'] ?? '') ?>" required>
                 </div>
                 <div class="field">
-                    <label for="email">Email Address</label>
+                    <label for="email">Email address</label>
                     <input class="input" id="email" name="email" type="email" value="<?= Security::e($_POST['email'] ?? '') ?>" required>
                 </div>
                 <div class="field">
-                    <label for="password">Password (min 8 chars)</label>
+                    <label for="password">Password (min 8 characters)</label>
                     <input class="input" id="password" name="password" type="password" minlength="8" required>
                 </div>
                 <div class="field">
-                    <label for="password_confirm">Confirm Password</label>
+                    <label for="password_confirm">Confirm password</label>
                     <input class="input" id="password_confirm" name="password_confirm" type="password" minlength="8" required>
                 </div>
-                <button type="submit" class="btn btn-primary" style="width:100%;">Create Account</button>
+                <button type="submit" class="btn btn-primary" style="width:100%;">Create account</button>
             </form>
-            <p style="text-align:center;margin:18px 0 0;color:var(--text-muted);font-size:0.9rem;">
-                Already have an account? <a href="/login.php">Sign In</a>
+            <p style="margin:16px 0 0;color:var(--text-muted);font-size:0.875rem;">
+                Already have an account? <a href="/login.php">Sign in</a>
             </p>
         <?php endif; ?>
     </div>
