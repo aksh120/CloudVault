@@ -5,6 +5,11 @@ namespace CloudVault;
 
 final class Validator
 {
+    public static function strLen(string $value): int
+    {
+        return function_exists('mb_strlen') ? mb_strlen($value) : strlen($value);
+    }
+
     public static function username(string $username): bool
     {
         return (bool) preg_match('/^[a-zA-Z0-9_.-]{3,32}$/', $username);
