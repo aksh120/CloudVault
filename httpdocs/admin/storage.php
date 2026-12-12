@@ -11,7 +11,7 @@ use CloudVault\Security;
 use CloudVault\View;
 
 $user = AuthMiddleware::requireAdmin();
-$pageTitle = 'Storage Management';
+$pageTitle = 'Storage';
 $activeNav = 'admin_storage';
 $msg = null;
 
@@ -29,29 +29,29 @@ $csrf = Security::csrfToken();
 ob_start();
 ?>
 <?php if ($msg): ?><div class="alert alert-success"><?= Security::e($msg) ?></div><?php endif; ?>
-<div class="glass-card" style="margin-bottom:20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+<div class="glass-card" style="margin-bottom:16px;padding:20px 24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
     <div>
-        <h3>Global Capacity: <?= Security::e(Environment::formatBytes($ov['global_used_bytes'])) ?> / <?= Security::e(Environment::formatBytes($ov['global_quota_bytes'])) ?></h3>
-        <p style="margin:4px 0 0;color:var(--text-muted);font-size:0.88rem;">Reconcile recalculates exact disk usage from JSON metadata.</p>
+        <h2 style="font-size:1rem;font-variant-numeric:tabular-nums;">Global capacity: <?= Security::e(Environment::formatBytes($ov['global_used_bytes'])) ?> / <?= Security::e(Environment::formatBytes($ov['global_quota_bytes'])) ?></h2>
+        <p style="margin:4px 0 0;color:var(--text-muted);font-size:0.875rem;">Recalculate exact disk usage from JSON file metadata.</p>
     </div>
     <form method="post">
         <input type="hidden" name="csrf_token" value="<?= Security::e($csrf) ?>">
         <input type="hidden" name="action" value="reconcile">
-        <button class="btn btn-primary" type="submit">Reconcile Storage</button>
+        <button class="btn btn-primary btn-sm" type="submit">Reconcile storage</button>
     </form>
 </div>
 <div class="glass-card">
     <div class="table-wrap">
         <table class="table">
-            <thead><tr><th>User</th><th>Used</th><th>Quota</th><th>Usage %</th></tr></thead>
+            <thead><tr><th>User</th><th>Used</th><th>Quota</th><th>Usage</th></tr></thead>
             <tbody>
             <?php foreach ($users as $u): ?>
                 <?php $p = $u['quota_bytes'] > 0 ? min(100, (int) round(($u['used_bytes'] / $u['quota_bytes']) * 100)) : 0; ?>
                 <tr>
-                    <td><?= Security::e($u['username']) ?></td>
-                    <td><?= Security::e(Environment::formatBytes((int) $u['used_bytes'])) ?></td>
-                    <td><?= Security::e(Environment::formatBytes((int) $u['quota_bytes'])) ?></td>
-                    <td><div class="progress-track" style="max-width:180px;"><div class="progress-fill" style="width:<?= $p ?>%;"></div></div></td>
+                    <td style="font-weight:500;"><?= Security::e($u['username']) ?></td>
+                    <td class="mono-meta"><?= Security::e(Environment::formatBytes((int) $u['used_bytes'])) ?></td>
+                    <td class="mono-meta"><?= Security::e(Environment::formatBytes((int) $u['quota_bytes'])) ?></td>
+                    <td style="min-width:160px;"><div class="progress-track"><div class="progress-fill" style="width:<?= $p ?>%;"></div></div></td>
                 </tr>
             <?php endforeach; ?>
             </tbody>

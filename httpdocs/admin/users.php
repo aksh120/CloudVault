@@ -11,7 +11,7 @@ use CloudVault\Security;
 use CloudVault\View;
 
 $user = AuthMiddleware::requireAdmin();
-$pageTitle = 'User Management';
+$pageTitle = 'Users';
 $activeNav = 'admin_users';
 $msg = null;
 $err = null;
@@ -41,9 +41,9 @@ ob_start();
 <?php if ($msg): ?><div class="alert alert-success"><?= Security::e($msg) ?></div><?php endif; ?>
 <?php if ($err): ?><div class="alert alert-error"><?= Security::e($err) ?></div><?php endif; ?>
 
-<div class="glass-card" style="margin-bottom:20px;">
-    <h3 style="margin-bottom:14px;">Create User Account</h3>
-    <form method="post" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;align-items:end;">
+<div class="glass-card" style="margin-bottom:16px;padding:20px;">
+    <h2 style="font-size:1rem;margin-bottom:16px;">Create user account</h2>
+    <form method="post" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;align-items:end;">
         <input type="hidden" name="csrf_token" value="<?= Security::e($csrf) ?>">
         <input type="hidden" name="action" value="create">
         <div class="field" style="margin:0;"><label>Username</label><input class="input" name="username" required></div>
@@ -51,31 +51,31 @@ ob_start();
         <div class="field" style="margin:0;"><label>Password</label><input class="input" type="password" name="password" minlength="8" required></div>
         <div class="field" style="margin:0;"><label>Role</label><select class="select" name="role"><option value="user">User</option><option value="admin">Admin</option></select></div>
         <div class="field" style="margin:0;"><label>Quota (GiB)</label><input class="input" type="number" step="0.5" min="0.5" name="quota_gb" value="10"></div>
-        <button class="btn btn-primary" type="submit">Create User</button>
+        <button class="btn btn-primary" type="submit">Create user</button>
     </form>
 </div>
 
 <div class="glass-card">
-    <h3 style="margin-bottom:14px;">All Accounts</h3>
+    <h2 style="font-size:1rem;margin-bottom:16px;">All accounts</h2>
     <div class="table-wrap">
         <table class="table">
-            <thead><tr><th>Username</th><th>Email</th><th>Role</th><th>Status</th><th>Storage</th><th>Quota (GiB)</th><th>Actions</th></tr></thead>
+            <thead><tr><th>Username</th><th>Email</th><th>Role</th><th>Status</th><th>Used</th><th>Quota (GiB) &amp; status</th><th>Actions</th></tr></thead>
             <tbody>
             <?php foreach ($users as $u): ?>
                 <?php $qGb = round(((int) $u['quota_bytes']) / (1024 * 1024 * 1024), 2); ?>
                 <tr>
-                    <td><strong><?= Security::e($u['username']) ?></strong></td>
-                    <td><?= Security::e($u['email']) ?></td>
-                    <td><span class="badge"><?= Security::e($u['role']) ?></span></td>
+                    <td style="font-weight:500;"><?= Security::e($u['username']) ?></td>
+                    <td class="mono-meta"><?= Security::e($u['email']) ?></td>
+                    <td class="mono-meta" style="color:var(--text-secondary);"><?= Security::e($u['role']) ?></td>
                     <td><span class="badge <?= $u['status'] === 'active' ? 'badge-success' : 'badge-danger' ?>"><?= Security::e($u['status']) ?></span></td>
-                    <td><?= Security::e(Environment::formatBytes((int) $u['used_bytes'])) ?></td>
+                    <td class="mono-meta"><?= Security::e(Environment::formatBytes((int) $u['used_bytes'])) ?></td>
                     <td>
-                        <form method="post" style="display:flex;gap:6px;align-items:center;">
+                        <form method="post" style="display:flex;gap:8px;align-items:center;">
                             <input type="hidden" name="csrf_token" value="<?= Security::e($csrf) ?>">
                             <input type="hidden" name="action" value="update">
                             <input type="hidden" name="target_id" value="<?= Security::e($u['id']) ?>">
-                            <input class="input" style="width:80px;padding:6px;" type="number" step="0.5" min="0.5" name="quota_gb" value="<?= Security::e((string) $qGb) ?>">
-                            <select class="select" style="width:auto;padding:6px;" name="status">
+                            <input class="input" style="width:84px;height:32px;" type="number" step="0.5" min="0.5" name="quota_gb" value="<?= Security::e((string) $qGb) ?>">
+                            <select class="select" style="width:auto;height:32px;" name="status">
                                 <option value="active" <?= $u['status'] === 'active' ? 'selected' : '' ?>>Active</option>
                                 <option value="suspended" <?= $u['status'] === 'suspended' ? 'selected' : '' ?>>Suspended</option>
                                 <option value="pending" <?= $u['status'] === 'pending' ? 'selected' : '' ?>>Pending</option>

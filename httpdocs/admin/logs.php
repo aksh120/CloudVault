@@ -9,33 +9,37 @@ use CloudVault\Security;
 use CloudVault\View;
 
 $user = AuthMiddleware::requireAdmin();
-$pageTitle = 'Activity & Error Logs';
+$pageTitle = 'Activity logs';
 $activeNav = 'admin_logs';
 $channel = ($_GET['channel'] ?? 'activity') === 'error' ? 'error' : 'activity';
 $logs = Logger::tail($channel, 100);
 
 ob_start();
 ?>
-<div class="glass-card" style="margin-bottom:18px;display:flex;gap:10px;">
-    <a href="?channel=activity" class="btn <?= $channel === 'activity' ? 'btn-primary' : 'btn-ghost' ?>">Activity Logs</a>
-    <a href="?channel=error" class="btn <?= $channel === 'error' ? 'btn-primary' : 'btn-ghost' ?>">Error Logs</a>
+<div style="display:flex;gap:8px;margin-bottom:16px;">
+    <a href="?channel=activity" class="btn btn-sm <?= $channel === 'activity' ? 'btn-primary' : 'btn-ghost' ?>">Activity logs</a>
+    <a href="?channel=error" class="btn btn-sm <?= $channel === 'error' ? 'btn-primary' : 'btn-ghost' ?>">Error logs</a>
 </div>
 <div class="glass-card">
-    <div class="table-wrap">
-        <table class="table">
-            <thead><tr><th>Timestamp</th><th>Event / Message</th><th>User</th><th>IP</th></tr></thead>
-            <tbody>
-            <?php foreach ($logs as $l): ?>
-                <tr>
-                    <td style="font-size:0.8rem;color:var(--text-muted);"><?= Security::e((string) ($l['ts'] ?? '')) ?></td>
-                    <td><span class="badge"><?= Security::e((string) ($l['event'] ?? ($l['message'] ?? ''))) ?></span></td>
-                    <td><?= Security::e((string) ($l['user_id'] ?? 'system')) ?></td>
-                    <td style="font-size:0.82rem;"><?= Security::e((string) ($l['ip'] ?? '')) ?></td>
-                </tr>
-            <?php endforeach; ?>
-            </tbody>
-        </table>
-    </div>
+    <?php if (empty($logs)): ?>
+        <p style="color:var(--text-muted);margin:0;">No entries recorded for today.</p>
+    <?php else: ?>
+        <div class="table-wrap">
+            <table class="table">
+                <thead><tr><th>Timestamp (UTC)</th><th>Event / message</th><th>User</th><th>IP</th></tr></thead>
+                <tbody>
+                <?php foreach ($logs as $l): ?>
+                    <tr>
+                        <td class="mono-meta"><?= Security::e(substr((string) ($l['ts'] ?? ''), 0, 19)) ?></td>
+                        <td class="mono-meta" style="color:var(--text-primary);"><?= Security::e((string) ($l['event'] ?? ($l['message'] ?? ''))) ?></td>
+                        <td class="mono-meta"><?= Security::e((string) ($l['user_id'] ?? 'system')) ?></td>
+                        <td class="mono-meta"><?= Security::e((string) ($l['ip'] ?? '')) ?></td>
+                    </tr>
+                <?php endforeach; ?>
+                </tbody>
+            </table>
+        </div>
+    <?php endif; ?>
 </div>
 <?php
 $content = ob_get_clean();

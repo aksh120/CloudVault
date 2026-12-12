@@ -11,7 +11,7 @@ use CloudVault\Security;
 use CloudVault\View;
 
 $user = AuthMiddleware::requireAdmin();
-$pageTitle = 'All Files (Audited)';
+$pageTitle = 'All files';
 $activeNav = 'admin_files';
 $msg = null;
 
@@ -32,17 +32,17 @@ ob_start();
 ?>
 <?php if ($msg): ?><div class="alert alert-success"><?= Security::e($msg) ?></div><?php endif; ?>
 <div class="glass-card">
-    <p style="color:var(--text-muted);font-size:0.86rem;margin-top:0;">Administrative access to user files is logged for security auditing.</p>
+    <p class="mono-meta" style="margin:0 0 16px;">Administrative access to user files is recorded in the audit log.</p>
     <div class="table-wrap">
         <table class="table">
             <thead><tr><th>File</th><th>Owner</th><th>Size</th><th>Status</th><th>Actions</th></tr></thead>
             <tbody>
             <?php foreach ($files as $f): ?>
                 <tr>
-                    <td><?= Security::e($f['original_name']) ?></td>
-                    <td><span class="badge"><?= Security::e($f['owner_username']) ?></span></td>
-                    <td><?= Security::e(Environment::formatBytes((int) $f['size'])) ?></td>
-                    <td><?= !empty($f['trashed']) ? '<span class="badge badge-danger">Trashed</span>' : (!empty($f['is_temporary']) ? '<span class="badge badge-warning">Temp</span>' : '<span class="badge badge-success">Active</span>') ?></td>
+                    <td style="font-weight:500;"><?= Security::e($f['original_name']) ?></td>
+                    <td class="mono-meta" style="color:var(--text-secondary);"><?= Security::e($f['owner_username']) ?></td>
+                    <td class="mono-meta"><?= Security::e(Environment::formatBytes((int) $f['size'])) ?></td>
+                    <td><?= !empty($f['trashed']) ? '<span class="badge badge-danger">Trashed</span>' : (!empty($f['is_temporary']) ? '<span class="badge badge-warning">Temporary</span>' : '<span class="badge badge-success">Active</span>') ?></td>
                     <td style="display:flex;gap:8px;">
                         <a class="btn btn-sm btn-ghost" href="/preview.php?file=<?= Security::e(rawurlencode($f['id'])) ?>&owner=<?= Security::e(rawurlencode($f['user_id'])) ?>">Preview</a>
                         <form method="post" onsubmit="return confirm('Permanently delete this file?');">

@@ -9,7 +9,7 @@ use CloudVault\Security;
 use CloudVault\View;
 
 $user = AuthMiddleware::requireAdmin();
-$pageTitle = 'Security Settings';
+$pageTitle = 'Security';
 $activeNav = 'admin_security';
 $msg = null;
 
@@ -21,7 +21,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $s['activity_logging_enabled'] = !empty($_POST['activity_logging_enabled']);
         return $s;
     });
-    $msg = 'Security settings updated.';
+    $msg = 'Security policy saved.';
 }
 
 $settings = JsonStore::read('settings', []);
@@ -29,22 +29,25 @@ $csrf = Security::csrfToken();
 ob_start();
 ?>
 <?php if ($msg): ?><div class="alert alert-success"><?= Security::e($msg) ?></div><?php endif; ?>
-<div class="glass-card" style="max-width:620px;">
-    <h3 style="margin-bottom:14px;">Rate Limits &amp; Auditing</h3>
+<div class="glass-card" style="max-width:560px;">
+    <h2 style="font-size:1rem;margin-bottom:16px;">Rate limits and auditing</h2>
     <form method="post">
         <input type="hidden" name="csrf_token" value="<?= Security::e($csrf) ?>">
         <div class="field">
-            <label>Max Login Attempts per 15 min</label>
-            <input class="input" type="number" min="3" name="login_rate_limit_attempts" value="<?= (int) ($settings['login_rate_limit_attempts'] ?? 10) ?>">
+            <label for="login_rate">Max login attempts per 15 minutes</label>
+            <input class="input" id="login_rate" type="number" min="3" name="login_rate_limit_attempts" value="<?= (int) ($settings['login_rate_limit_attempts'] ?? 10) ?>">
         </div>
         <div class="field">
-            <label>Upload Requests per Hour (per user)</label>
-            <input class="input" type="number" min="1" name="upload_rate_limit_per_hour" value="<?= (int) ($settings['upload_rate_limit_per_hour'] ?? 30) ?>">
+            <label for="upload_rate">Upload requests per hour (per user)</label>
+            <input class="input" id="upload_rate" type="number" min="1" name="upload_rate_limit_per_hour" value="<?= (int) ($settings['upload_rate_limit_per_hour'] ?? 30) ?>">
         </div>
         <div class="field">
-            <label><input type="checkbox" name="activity_logging_enabled" value="1" <?= !empty($settings['activity_logging_enabled']) ? 'checked' : '' ?>> Enable Activity Logging</label>
+            <label style="display:flex;align-items:center;gap:8px;cursor:pointer;">
+                <input type="checkbox" name="activity_logging_enabled" value="1" <?= !empty($settings['activity_logging_enabled']) ? 'checked' : '' ?>>
+                <span>Enable activity logging</span>
+            </label>
         </div>
-        <button class="btn btn-primary" type="submit">Save Security Policy</button>
+        <button class="btn btn-primary" type="submit">Save policy</button>
     </form>
 </div>
 <?php

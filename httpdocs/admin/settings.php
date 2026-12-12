@@ -9,7 +9,7 @@ use CloudVault\Security;
 use CloudVault\View;
 
 $user = AuthMiddleware::requireAdmin();
-$pageTitle = 'Website Settings';
+$pageTitle = 'Website settings';
 $activeNav = 'admin_settings';
 $msg = null;
 
@@ -36,23 +36,24 @@ $csrf = Security::csrfToken();
 ob_start();
 ?>
 <?php if ($msg): ?><div class="alert alert-success"><?= Security::e($msg) ?></div><?php endif; ?>
-<div class="glass-card" style="max-width:680px;">
+<div class="glass-card" style="max-width:640px;">
+    <h2 style="font-size:1rem;margin-bottom:16px;">Site configuration</h2>
     <form method="post">
         <input type="hidden" name="csrf_token" value="<?= Security::e($csrf) ?>">
-        <div class="field"><label>Application Name</label><input class="input" name="app_name" value="<?= Security::e((string) ($settings['app_name'] ?? 'CloudVault')) ?>"></div>
-        <div class="field"><label>Tagline</label><input class="input" name="tagline" value="<?= Security::e((string) ($settings['tagline'] ?? '')) ?>"></div>
+        <div class="field"><label for="app_name">Application name</label><input class="input" id="app_name" name="app_name" value="<?= Security::e((string) ($settings['app_name'] ?? 'CloudVault')) ?>"></div>
+        <div class="field"><label for="tagline">Tagline</label><input class="input" id="tagline" name="tagline" value="<?= Security::e((string) ($settings['tagline'] ?? '')) ?>"></div>
         <div class="field">
-            <label>Default Theme</label>
-            <select class="select" name="default_theme">
+            <label for="default_theme">Default theme</label>
+            <select class="select" id="default_theme" name="default_theme">
                 <option value="dark" <?= ($settings['default_theme'] ?? 'dark') === 'dark' ? 'selected' : '' ?>>Dark</option>
                 <option value="light" <?= ($settings['default_theme'] ?? 'dark') === 'light' ? 'selected' : '' ?>>Light</option>
             </select>
         </div>
-        <div class="field"><label>Allowed File Extensions (comma-separated)</label><input class="input" name="allowed_extensions" value="<?= Security::e(implode(', ', (array) ($settings['allowed_extensions'] ?? []))) ?>"></div>
-        <div class="field"><label><input type="checkbox" name="registration_enabled" value="1" <?= !empty($settings['registration_enabled']) ? 'checked' : '' ?>> Enable Public Registration</label></div>
-        <div class="field"><label><input type="checkbox" name="admin_approval_required" value="1" <?= !empty($settings['admin_approval_required']) ? 'checked' : '' ?>> Require Admin Approval for New Users</label></div>
-        <div class="field"><label><input type="checkbox" name="maintenance_mode" value="1" <?= !empty($settings['maintenance_mode']) ? 'checked' : '' ?>> Enable Maintenance Mode</label></div>
-        <button class="btn btn-primary" type="submit">Save Settings</button>
+        <div class="field"><label for="allowed_ext">Allowed file extensions (comma-separated)</label><input class="input mono-meta" style="color:var(--text-primary);" id="allowed_ext" name="allowed_extensions" value="<?= Security::e(implode(', ', (array) ($settings['allowed_extensions'] ?? []))) ?>"></div>
+        <div class="field"><label style="display:flex;align-items:center;gap:8px;cursor:pointer;"><input type="checkbox" name="registration_enabled" value="1" <?= !empty($settings['registration_enabled']) ? 'checked' : '' ?>><span>Enable public registration</span></label></div>
+        <div class="field"><label style="display:flex;align-items:center;gap:8px;cursor:pointer;"><input type="checkbox" name="admin_approval_required" value="1" <?= !empty($settings['admin_approval_required']) ? 'checked' : '' ?>><span>Require administrator approval for new accounts</span></label></div>
+        <div class="field"><label style="display:flex;align-items:center;gap:8px;cursor:pointer;"><input type="checkbox" name="maintenance_mode" value="1" <?= !empty($settings['maintenance_mode']) ? 'checked' : '' ?>><span>Enable maintenance mode</span></label></div>
+        <button class="btn btn-primary" type="submit">Save settings</button>
     </form>
 </div>
 <?php

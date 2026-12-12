@@ -10,7 +10,7 @@ use CloudVault\ShareService;
 use CloudVault\View;
 
 $user = AuthMiddleware::requireAdmin();
-$pageTitle = 'All Sharing Links';
+$pageTitle = 'Sharing links';
 $activeNav = 'admin_shares';
 $msg = null;
 
@@ -30,14 +30,14 @@ ob_start();
 <div class="glass-card">
     <div class="table-wrap">
         <table class="table">
-            <thead><tr><th>Owner</th><th>Token / Alias</th><th>Downloads</th><th>Status</th><th>Actions</th></tr></thead>
+            <thead><tr><th>Owner</th><th>Token / alias</th><th>Downloads</th><th>Status</th><th>Actions</th></tr></thead>
             <tbody>
             <?php foreach ($shares as $s): ?>
                 <?php $active = empty($s['revoked']) && empty($s['consumed']); ?>
                 <tr>
-                    <td><span class="badge"><?= Security::e($s['owner_username']) ?></span></td>
-                    <td><?= Security::e($s['alias'] ?: substr((string) $s['token'], 0, 14) . '...') ?></td>
-                    <td><?= (int) $s['download_count'] ?></td>
+                    <td class="mono-meta" style="color:var(--text-secondary);"><?= Security::e($s['owner_username']) ?></td>
+                    <td class="mono-meta"><?= Security::e($s['alias'] ?: substr((string) $s['token'], 0, 14) . '...') ?></td>
+                    <td class="mono-meta" style="color:var(--text-primary);"><?= (int) $s['download_count'] ?></td>
                     <td><span class="badge <?= $active ? 'badge-success' : 'badge-danger' ?>"><?= $active ? 'Active' : 'Inactive' ?></span></td>
                     <td>
                         <?php if ($active): ?>
