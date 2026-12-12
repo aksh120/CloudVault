@@ -1,0 +1,49 @@
+# CloudVault `.gitignore`
+
+# Runtime configuration & secrets
+/private/config.php
+/private/data/install.lock
+/private/data/install.token
+
+# Runtime JSON data & locks
+/private/data/users.json
+/private/data/settings.json
+/private/data/statistics.json
+/private/data/metadata/*.json
+/private/data/folders/*.json
+/private/data/shares/*.json
+/private/data/locks/*.lock
+/private/data/rate-limits/*.json
+/private/data/*.tmp*
+
+# Uploaded files, temp, trash, thumbnails, zip cache
+/private/storage/users/*
+!/private/storage/users/.gitkeep
+/private/storage/temporary/*
+!/private/storage/temporary/.gitkeep
+/private/storage/trash/*
+!/private/storage/trash/.gitkeep
+/private/storage/thumbnails/*
+!/private/storage/thumbnails/.gitkeep
+/private/storage/zip-cache/*
+!/private/storage/zip-cache/.gitkeep
+
+# Logs & Backups
+/private/logs/*.log
+/private/logs/*.jsonl
+/private/backups/*.zip
+/private/backups/*.json
+
+# Custom uploaded branding assets
+/httpdocs/assets/images/custom-*
+
+# Release packages & temp test artifacts
+/*.zip
+/tests/.tmp/
+
+# OS & IDE files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
