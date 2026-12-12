@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-require_once dirname(__DIR__) . '/private/includes/bootstrap.php';
+require_once dirname(__DIR__, 2) . '/private/includes/bootstrap.php';
 
 use CloudVault\AuthMiddleware;
 use CloudVault\AuthService;

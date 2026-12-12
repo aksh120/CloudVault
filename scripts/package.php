@@ -2,11 +2,8 @@
 declare(strict_types=1);
 
 $root = dirname(__DIR__);
-$outZip = $root . '/CloudVault-v1.0.0-Plesk.zip';
-
-if (is_file($outZip)) {
-    @unlink($outZip);
-}
+$standardZip = $root . '/CloudVault-v1.0.0-Plesk.zip';
+$subdomainZip = $root . '/CloudVault-v1.0.0-Plesk-Subdomain.zip';
 
 $excludePrefixes = [
     '.git/',
@@ -31,19 +28,13 @@ $excludeGlobs = [
 
 $includeRoots = ['httpdocs', 'private', 'README.md', 'INSTALL.md', 'DEPLOYMENT.md', 'SECURITY.md', 'CHANGELOG.md'];
 
-if (class_exists('ZipArchive')) {
-    $zip = new ZipArchive();
-    if ($zip->open($outZip, ZipArchive::CREATE | ZipArchive::OVERWRITE) !== true) {
-        fwrite(STDERR, "Failed to create {$outZip}\n");
-        exit(1);
-    }
-
-    $count = 0;
+function collectPackageFiles(string $root, array $includeRoots, array $excludePrefixes, array $excludeGlobs): array
+{
+    $files = [];
     foreach ($includeRoots as $item) {
         $full = $root . '/' . $item;
         if (is_file($full)) {
-            $zip->addFile($full, $item);
-            $count++;
+            $files[$item] = $full;
             continue;
         }
         if (!is_dir($full)) {
@@ -70,73 +61,114 @@ if (class_exists('ZipArchive')) {
                     }
                 }
             }
-            if ($skip) {
-                continue;
-            }
-            if ($f->isFile()) {
-                $zip->addFile($f->getPathname(), $rel);
-                $count++;
+            if (!$skip && $f->isFile()) {
+                $files[$rel] = $f->getPathname();
             }
         }
     }
-    $zip->close();
-    echo "Created {$outZip} ({$count} files, " . filesize($outZip) . " bytes).\n";
-    exit(0);
+    ksort($files);
+    return $files;
 }
 
-// Fallback on Windows when php_zip.dll is not enabled in CLI php.ini (uses .NET ZipArchive with forward slashes '/')
-if (DIRECTORY_SEPARATOR === '\\') {
-    $stage = $root . '/tests/.tmp/pkg_' . bin2hex(random_bytes(4));
-    @mkdir($stage, 0750, true);
-    foreach ($includeRoots as $item) {
-        $src = $root . '/' . $item;
-        $dst = $stage . '/' . $item;
-        if (is_file($src)) {
-            copy($src, $dst);
-        } elseif (is_dir($src)) {
-            $it = new RecursiveIteratorIterator(
-                new RecursiveDirectoryIterator($src, RecursiveDirectoryIterator::SKIP_DOTS),
-                RecursiveIteratorIterator::SELF_FIRST
+function transformForSubdomain(string $rel, string $content): array
+{
+    if (str_starts_with($rel, 'httpdocs/')) {
+        $targetRel = substr($rel, strlen('httpdocs/'));
+        if ($targetRel === '.htaccess') {
+            $content = str_replace(
+                "RewriteRule ^assets/.*\\.(php|phtml|php[3-8]|phar)\$ - [F,L,NC]",
+                "RewriteRule ^private/ - [F,L,NC]\n    RewriteRule ^assets/.*\\.(php|phtml|php[3-8]|phar)\$ - [F,L,NC]",
+                $content
             );
-            foreach ($it as $f) {
-                $rel = str_replace('\\', '/', substr($f->getPathname(), strlen($root) + 1));
-                $skip = false;
-                foreach ($excludePrefixes as $p) {
-                    if (str_starts_with($rel, $p)) { $skip = true; break; }
-                }
-                if (!$skip) {
-                    foreach ($excludeGlobs as $rx) {
-                        if (preg_match($rx, $rel)) { $skip = true; break; }
-                    }
-                }
-                if ($skip) continue;
-                $target = $stage . '/' . $rel;
-                if ($f->isDir()) {
-                    @mkdir($target, 0750, true);
-                } else {
-                    @mkdir(dirname($target), 0750, true);
-                    copy($f->getPathname(), $target);
-                }
+        } elseif (str_ends_with($targetRel, '.php')) {
+            if (str_contains($targetRel, '/')) {
+                $content = str_replace(
+                    "require_once dirname(__DIR__, 2) . '/private/includes/bootstrap.php';",
+                    "require_once dirname(__DIR__) . '/private/includes/bootstrap.php';",
+                    $content
+                );
+            } else {
+                $content = str_replace(
+                    "require_once dirname(__DIR__) . '/private/includes/bootstrap.php';",
+                    "require_once __DIR__ . '/private/includes/bootstrap.php';",
+                    $content
+                );
             }
         }
+        return [$targetRel, $content];
     }
-    $psScript = 'Add-Type -AssemblyName System.IO.Compression; Add-Type -AssemblyName System.IO.Compression.FileSystem; '
-        . '$zip = [System.IO.Compression.ZipFile]::Open(' . var_export($outZip, true) . ', [System.IO.Compression.ZipArchiveMode]::Create); '
-        . '$base = (Resolve-Path ' . var_export($stage, true) . ').Path; '
-        . 'Get-ChildItem -Path $base -Recurse -File | ForEach-Object { '
-        . '$rel = $_.FullName.Substring($base.Length + 1).Replace("\", "/"); '
-        . '[System.IO.Compression.ZipFileExtensions]::CreateEntryFromFile($zip, $_.FullName, $rel, [System.IO.Compression.CompressionLevel]::Optimal) | Out-Null }; '
-        . '$zip.Dispose()';
-    $psCmd = 'powershell -NoProfile -Command ' . escapeshellarg($psScript);
-    exec($psCmd, $out, $code);
-    $it = new RecursiveIteratorIterator(new RecursiveDirectoryIterator($stage, RecursiveDirectoryIterator::SKIP_DOTS), RecursiveIteratorIterator::CHILD_FIRST);
-    foreach ($it as $f) { $f->isDir() ? @rmdir($f->getPathname()) : @unlink($f->getPathname()); }
-    @rmdir($stage);
-    if ($code === 0 && is_file($outZip)) {
-        echo "Created {$outZip} via .NET ZipArchive with POSIX '/' separators (" . filesize($outZip) . " bytes).\n";
-        exit(0);
+
+    if ($rel === 'private/includes/bootstrap.php') {
+        $content = str_replace("define('CLOUDVAULT_PUBLIC', CLOUDVAULT_ROOT . '/httpdocs');", "define('CLOUDVAULT_PUBLIC', CLOUDVAULT_ROOT);", $content);
     }
+
+    return [$rel, $content];
 }
 
-fwrite(STDERR, "Unable to create ZIP archive: ZipArchive extension not available.\n");
-exit(1);
+function writeZipArchive(string $outZip, array $entries): void
+{
+    if (is_file($outZip)) {
+        @unlink($outZip);
+    }
+
+    if (class_exists('ZipArchive')) {
+        $zip = new ZipArchive();
+        if ($zip->open($outZip, ZipArchive::CREATE | ZipArchive::OVERWRITE) !== true) {
+            fwrite(STDERR, "Failed to create {$outZip}\n");
+            exit(1);
+        }
+        foreach ($entries as $rel => $contentOrPath) {
+            if (str_starts_with($contentOrPath, '__RAW__:')) {
+                $zip->addFromString($rel, substr($contentOrPath, 8));
+            } else {
+                $zip->addFile($contentOrPath, $rel);
+            }
+        }
+        $zip->close();
+        echo "Created {$outZip} (" . count($entries) . " files, " . filesize($outZip) . " bytes).\n";
+        return;
+    }
+
+    if (DIRECTORY_SEPARATOR === '\\') {
+        $stage = dirname(__DIR__) . '/tests/.tmp/pkg_' . bin2hex(random_bytes(4));
+        @mkdir($stage, 0750, true);
+        foreach ($entries as $rel => $contentOrPath) {
+            $target = $stage . '/' . $rel;
+            @mkdir(dirname($target), 0750, true);
+            if (str_starts_with($contentOrPath, '__RAW__:')) {
+                file_put_contents($target, substr($contentOrPath, 8));
+            } else {
+                copy($contentOrPath, $target);
+            }
+        }
+        $psScript = 'Add-Type -AssemblyName System.IO.Compression; Add-Type -AssemblyName System.IO.Compression.FileSystem; '
+            . '$zip = [System.IO.Compression.ZipFile]::Open(' . var_export($outZip, true) . ', [System.IO.Compression.ZipArchiveMode]::Create); '
+            . '$base = (Resolve-Path ' . var_export($stage, true) . ').Path; '
+            . 'Get-ChildItem -Path $base -Recurse -File | ForEach-Object { '
+            . '$rel = $_.FullName.Substring($base.Length + 1).Replace("\", "/"); '
+            . '[System.IO.Compression.ZipFileExtensions]::CreateEntryFromFile($zip, $_.FullName, $rel, [System.IO.Compression.CompressionLevel]::Optimal) | Out-Null }; '
+            . '$zip.Dispose()';
+        exec('powershell -NoProfile -Command ' . escapeshellarg($psScript), $out, $code);
+        $it = new RecursiveIteratorIterator(new RecursiveDirectoryIterator($stage, RecursiveDirectoryIterator::SKIP_DOTS), RecursiveIteratorIterator::CHILD_FIRST);
+        foreach ($it as $f) { $f->isDir() ? @rmdir($f->getPathname()) : @unlink($f->getPathname()); }
+        @rmdir($stage);
+        if ($code === 0 && is_file($outZip)) {
+            echo "Created {$outZip} (" . count($entries) . " files, " . filesize($outZip) . " bytes).\n";
+            return;
+        }
+    }
+
+    fwrite(STDERR, "Unable to create ZIP archive: ZipArchive extension not available.\n");
+    exit(1);
+}
+
+$files = collectPackageFiles($root, $includeRoots, $excludePrefixes, $excludeGlobs);
+writeZipArchive($standardZip, $files);
+
+$subEntries = [];
+foreach ($files as $rel => $path) {
+    $raw = file_get_contents($path);
+    [$newRel, $newContent] = transformForSubdomain($rel, $raw !== false ? $raw : '');
+    $subEntries[$newRel] = '__RAW__:' . $newContent;
+}
+writeZipArchive($subdomainZip, $subEntries);
