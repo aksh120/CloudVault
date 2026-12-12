@@ -84,7 +84,7 @@ if (class_exists('ZipArchive')) {
     exit(0);
 }
 
-// Fallback on Windows when php_zip.dll is not enabled in CLI php.ini
+// Fallback on Windows when php_zip.dll is not enabled in CLI php.ini (uses .NET ZipArchive with forward slashes '/')
 if (DIRECTORY_SEPARATOR === '\\') {
     $stage = $root . '/tests/.tmp/pkg_' . bin2hex(random_bytes(4));
     @mkdir($stage, 0750, true);
@@ -120,14 +120,20 @@ if (DIRECTORY_SEPARATOR === '\\') {
             }
         }
     }
-    $psCmd = 'powershell -NoProfile -Command "Compress-Archive -Path ' . escapeshellarg($stage . '/*') . ' -DestinationPath ' . escapeshellarg($outZip) . ' -Force"';
+    $psScript = 'Add-Type -AssemblyName System.IO.Compression; Add-Type -AssemblyName System.IO.Compression.FileSystem; '
+        . '$zip = [System.IO.Compression.ZipFile]::Open(' . var_export($outZip, true) . ', [System.IO.Compression.ZipArchiveMode]::Create); '
+        . '$base = (Resolve-Path ' . var_export($stage, true) . ').Path; '
+        . 'Get-ChildItem -Path $base -Recurse -File | ForEach-Object { '
+        . '$rel = $_.FullName.Substring($base.Length + 1).Replace("\", "/"); '
+        . '[System.IO.Compression.ZipFileExtensions]::CreateEntryFromFile($zip, $_.FullName, $rel, [System.IO.Compression.CompressionLevel]::Optimal) | Out-Null }; '
+        . '$zip.Dispose()';
+    $psCmd = 'powershell -NoProfile -Command ' . escapeshellarg($psScript);
     exec($psCmd, $out, $code);
-    // Clean stage
     $it = new RecursiveIteratorIterator(new RecursiveDirectoryIterator($stage, RecursiveDirectoryIterator::SKIP_DOTS), RecursiveIteratorIterator::CHILD_FIRST);
     foreach ($it as $f) { $f->isDir() ? @rmdir($f->getPathname()) : @unlink($f->getPathname()); }
     @rmdir($stage);
     if ($code === 0 && is_file($outZip)) {
-        echo "Created {$outZip} via PowerShell Compress-Archive (" . filesize($outZip) . " bytes).\n";
+        echo "Created {$outZip} via .NET ZipArchive with POSIX '/' separators (" . filesize($outZip) . " bytes).\n";
         exit(0);
     }
 }
