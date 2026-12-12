@@ -8,6 +8,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+- Phase 10 User Dashboard: `StatisticsService`, `dashboard.php`, `settings.php`, `api/statistics.php`, and `TempStatsTest`.
+- Phase 09 Temporary Files: `TemporaryService` (auto-purge expired temp drops) and `temporary.php` (preset/custom expirations, live countdowns, 1x share).
 - Phase 08 File Preview: `PreviewService` (HTTP 206 Range streaming, safe MIME, escaped text/code) and `preview.php`.
 - Phase 07 File Sharing: `ShareService` (CSPRNG tokens, custom aliases, passwords, expirations, atomic one-time links), `QrCodeService` (local SVG), `api/share.php`, `shared.php`, `share.php`, `download.php`, `embed.php`, and `SharePreviewTest`.
 - Phase 06 File Management: `FolderService` (nested folders, breadcrumbs, cycle prevention), `FileService` (CRUD, trash/restore, search/filter/sort), `ZipService` (multi-file/folder ZIP streaming), `files.php`, `trash.php`, `files.js`, all file-management APIs, and `FileManagerTest`.
