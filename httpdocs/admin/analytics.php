@@ -43,7 +43,7 @@ ob_start();
             ?>
             <rect x="<?= $x ?>" y="<?= 170 - $upH ?>" width="24" height="<?= max(2, $upH) ?>" rx="3" fill="#6366F1"/>
             <rect x="<?= $x + 28 ?>" y="<?= 170 - $dlH ?>" width="24" height="<?= max(2, $dlH) ?>" rx="3" fill="rgba(148,163,184,0.45)"/>
-            <text x="<?= $x + 26 ?>" y="194" text-anchor="middle" fill="#6B7280" font-size="11" font-family="ui-monospace, monospace"><?= Security::e(substr($pt['date'], 5)) ?></text>
+            <text x="<?= $x + 26 ?>" y="194" text-anchor="middle" fill="#6B7280" font-size="11" font-family="Poppins, sans-serif"><?= Security::e(substr($pt['date'], 5)) ?></text>
         <?php endforeach; ?>
     </svg>
 </div>
