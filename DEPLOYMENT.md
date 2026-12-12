@@ -1,34 +1,49 @@
-# CloudVault — Production Plesk Deployment Guide
+# CloudVault - Hosting & Deployment Guide
 
-## Directory Layout on Plesk
+CloudVault is designed to run on **any PHP 8.3+ web hosting environment** (cPanel, DirectAdmin, CyberPanel, shared Apache/Nginx hosting, or VPS) with zero database dependencies.
 
-Place CloudVault so your Plesk subscription root contains:
+## Package Options
+
+### 1. Standard Hosting (`CloudVault-v1.0.0.zip`)
+
+Extract at your site's subscription root (one level above the public web root):
 
 ```text
-/var/www/vhosts/your-domain.com/
-├── httpdocs/    <-- Public document root
+/path/to/your-site/
+├── httpdocs/    <-- Public document root (or rename/map to public_html/)
 └── private/     <-- Non-public data, storage, config, logs, cron
 ```
 
-## Deployment via Plesk File Manager
+### 2. Subdomain / Single-Folder Root (`CloudVault-v1.0.0-Subdomain.zip`)
 
-1. Download `CloudVault-v1.0.0-Plesk.zip`.
-2. In Plesk, open **File Manager** at the subscription root (one level above `httpdocs/`).
-3. Upload and extract `CloudVault-v1.0.0-Plesk.zip` so `httpdocs/` and `private/` merge into the subscription root.
-4. Verify PHP version is **8.3+** in **PHP Settings** and configure recommended upload/timeout limits.
-5. Enable SSL/TLS (Let's Encrypt) and **Permanent SEO-safe 301 redirect from HTTP to HTTPS**.
-6. Run the web installer at `https://your-domain.com/install.php`.
+Extract directly inside your subdomain document root:
 
-## Plesk Scheduled Tasks (Cron)
+```text
+/path/to/subdomain.example.com/
+├── .htaccess    <-- Blocks /private/ and enables extensionless URLs
+├── index.php, install.php, admin/, api/, assets/
+└── private/     <-- Protected by .htaccess
+```
 
-Configure the following **Run a PHP script** tasks in **Tools & Settings / Websites & Domains -> Scheduled Tasks**:
+## Deployment via Hosting File Manager
 
-- `private/cron/cleanup.php` — Every 15 minutes (`*/15 * * * *`)
-- `private/cron/maintenance.php` — Daily at 02:00 (`0 2 * * *`)
-- `private/cron/backup.php` — Daily at 03:00 (`0 3 * * *`)
+1. Download the release ZIP from GitHub Releases.
+2. Upload and extract it via your hosting File Manager.
+3. Verify PHP version is **8.3+** in your hosting PHP Settings with `json`, `session`, `openssl`, `fileinfo`, `mbstring`, and `zip` enabled.
+4. Enable SSL/TLS (HTTPS) and redirect HTTP to HTTPS.
+5. Open `https://your-domain.com/install` to complete setup.
 
-## Nginx Reverse Proxy / PHP-FPM Notes
+## Scheduled Tasks (Cron)
 
-If using Nginx with Apache or standalone Nginx in Plesk:
-- Increase `client_max_body_size 550m;` in Additional Nginx Directives to allow 500 MiB uploads.
-- Ensure `private/` is never exposed under any virtual host alias.
+Configure the following PHP CLI cron jobs in your hosting control panel:
+
+- `private/cron/cleanup.php` - Every 15 minutes (`*/15 * * * *`)
+- `private/cron/maintenance.php` - Daily at 02:00 (`0 2 * * *`)
+- `private/cron/backup.php` - Daily at 03:00 (`0 3 * * *`)
+
+## Nginx Configuration Notes
+
+If running Nginx without Apache `.htaccess` support:
+- Set `client_max_body_size 550m;` to support 500 MiB uploads.
+- Deny access to `/private/`: `location ^~ /private/ { deny all; return 403; }`
+- Route extensionless URLs and `/s/`, `/d/`, `/e/` to their `.php` handlers via `try_files`.

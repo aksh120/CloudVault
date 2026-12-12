@@ -1,11 +1,13 @@
-# CloudVault — Installation Guide
+# CloudVault - Installation Guide
+
+CloudVault works on **any web hosting with PHP 8.3+** (shared hosting, cPanel, DirectAdmin, CyberPanel, Apache, Nginx, or VPS). No database, SSH, or root access is required.
 
 ## Requirements
 
 - **PHP:** 8.3 or newer
 - **Required PHP Extensions:** `json`, `session`, `openssl`, `fileinfo`, `mbstring`, `zip`
-- **Optional PHP Extensions:** `gd` (for image thumbnails)
-- **Web Server:** Apache (with `mod_rewrite` recommended) or Nginx
+- **Optional PHP Extensions:** `gd`
+- **Web Server:** Apache (`mod_rewrite` recommended for extensionless URLs) or Nginx
 - **Database:** None required
 
 ## Recommended `php.ini` Settings
@@ -27,9 +29,10 @@ session.use_strict_mode = 1
 
 ## Installation Steps
 
-1. Upload the contents of `httpdocs/` to your domain's `httpdocs/` directory and `private/` to the parent directory outside `httpdocs/`.
-2. Ensure `private/data/`, `private/storage/`, `private/logs/`, and `private/backups/` are writable by PHP.
-3. Open `https://your-domain.com/install.php` in your browser.
-4. Follow the system requirements check, configure website & storage capacity, authorize with the generated installation token (stored in `private/data/install.token` or displayed for CLI/Plesk File Manager verification), and create the first administrator account.
-5. After completion, `install.php` is automatically locked via `private/data/install.lock`.
-6. Configure Plesk Scheduled Tasks for `private/cron/cleanup.php`, `maintenance.php`, and `backup.php` (see [DEPLOYMENT.md](DEPLOYMENT.md)).
+1. Download **`CloudVault-v1.0.0.zip`** (standard `httpdocs/` + `private/` layout) or **`CloudVault-v1.0.0-Subdomain.zip`** (single-folder subdomain root layout) from GitHub Releases.
+2. Upload and extract the ZIP in your hosting File Manager.
+3. Ensure `private/data/`, `private/storage/`, `private/logs/`, and `private/backups/` are writable by PHP.
+4. Open `https://your-domain.com/install` in your browser.
+5. Check system requirements, configure website & global storage capacity, choose default or custom logo variations, and enter the authorization token from `private/data/install.token`.
+6. Create your administrator account and finish setup. The installer locks automatically via `private/data/install.lock`.
+7. Optionally configure Scheduled Tasks / Cron for `private/cron/cleanup.php`, `maintenance.php`, and `backup.php` (see [DEPLOYMENT.md](DEPLOYMENT.md)).
