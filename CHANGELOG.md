@@ -5,9 +5,13 @@ All notable changes to CloudVault will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [1.0.0] - 2026-12-12
 
 ### Added
+- Phase 15 Deployment: `scripts/package.php` generating `CloudVault-v1.0.0-Plesk.zip` and production Plesk guides.
+- Phase 14 Testing & CI: `scripts/test.php` (10/10 suites), `.github/workflows/ci.yml`, and updated `TESTING.md`.
+- Phase 12 & 13 Security & Maintenance: `MaintenanceService`, `BackupService`, Plesk cron scripts (`cleanup.php`, `maintenance.php`, `backup.php`), and `SecurityRegressionTest`.
+- Phase 11 Admin Dashboard: `AdminService` and complete admin portal (`admin/{index,users,files,shares,storage,analytics,logs,security,settings,backup}.php`).
 - Phase 10 User Dashboard: `StatisticsService`, `dashboard.php`, `settings.php`, `api/statistics.php`, and `TempStatsTest`.
 - Phase 09 Temporary Files: `TemporaryService` (auto-purge expired temp drops) and `temporary.php` (preset/custom expirations, live countdowns, 1x share).
 - Phase 08 File Preview: `PreviewService` (HTTP 206 Range streaming, safe MIME, escaped text/code) and `preview.php`.

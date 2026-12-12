@@ -1,0 +1,33 @@
+name: CloudVault CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        php-version: [ '8.3', '8.4' ]
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php-version }}
+          extensions: json, session, openssl, fileinfo, mbstring, zip, gd
+
+      - name: Run PHP syntax lint
+        run: php scripts/lint.php
+
+      - name: Run automated test suite
+        run: php scripts/test.php
+
+      - name: Verify Plesk release packager
+        run: php scripts/package.php
