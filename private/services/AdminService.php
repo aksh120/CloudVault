@@ -63,11 +63,13 @@ final class AdminService
 
     public static function createUser(string $adminId, array $input): array
     {
+        $settings = JsonStore::read('settings', []);
+        $defaultGb = max(0.1, ((int) ($settings['default_user_quota'] ?? 10737418240)) / (1024 * 1024 * 1024));
         $username = trim((string) ($input['username'] ?? ''));
         $email = strtolower(trim((string) ($input['email'] ?? '')));
         $password = (string) ($input['password'] ?? '');
         $role = in_array($input['role'] ?? 'user', ['user', 'admin'], true) ? (string) $input['role'] : 'user';
-        $quotaGb = max(0.1, (float) ($input['quota_gb'] ?? 10));
+        $quotaGb = isset($input['quota_gb']) && $input['quota_gb'] !== '' ? max(0.1, (float) $input['quota_gb']) : $defaultGb;
         $quotaBytes = (int) round($quotaGb * 1024 * 1024 * 1024);
 
         if (!Validator::username($username)) {
@@ -154,6 +156,40 @@ final class AdminService
         }
         Logger::activity('admin.user_updated', ['target_user_id' => $targetId], $adminId);
         return ['success' => true];
+    }
+
+    public static function setDefaultUserQuota(string $adminId, float $quotaGb, bool $applyToAllExisting = false): array
+    {
+        if ($quotaGb < 0.01 || $quotaGb > 1000000) {
+            return ['success' => false, 'error' => 'Default quota must be at least 0.01 GiB.'];
+        }
+        $quotaBytes = (int) round($quotaGb * 1024 * 1024 * 1024);
+
+        JsonStore::update('settings', static function (array $s) use ($quotaBytes): array {
+            $s['default_user_quota'] = $quotaBytes;
+            return $s;
+        });
+
+        $updatedUsers = 0;
+        if ($applyToAllExisting) {
+            JsonStore::update('users', static function (array $d) use ($quotaBytes, &$updatedUsers): array {
+                $now = gmdate('c');
+                foreach ((array) ($d['users'] ?? []) as $uid => $u) {
+                    $d['users'][$uid]['quota_bytes'] = $quotaBytes;
+                    $d['users'][$uid]['updated_at'] = $now;
+                    $updatedUsers++;
+                }
+                return $d;
+            });
+        }
+
+        Logger::activity('admin.default_quota_updated', [
+            'quota_bytes' => $quotaBytes,
+            'apply_to_all_existing' => $applyToAllExisting,
+            'updated_users' => $updatedUsers,
+        ], $adminId);
+
+        return ['success' => true, 'quota_bytes' => $quotaBytes, 'updated_users' => $updatedUsers];
     }
 
     public static function deleteUser(string $adminId, string $targetId): array

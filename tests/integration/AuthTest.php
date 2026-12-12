@@ -56,4 +56,10 @@ for ($i = 0; $i < 10; $i++) {
 $blocked = AuthService::login('alice', 'NewAlicePass123!', '10.0.0.99');
 assertTrue(!empty($blocked['rate_limited']), 'Brute-force login rate limited');
 
+// Default user quota update (for all existing + new registrations)
+$dq = \CloudVault\AdminService::setDefaultUserQuota('admin', 2.0, true);
+assertTrue($dq['success'] === true, 'Admin setDefaultUserQuota succeeds');
+$reg2 = AuthService::register('frank', 'frank@example.com', 'FrankPass123!');
+assertEquals(2147483648, $reg2['user']['quota_bytes'], 'New user inherits updated 2 GiB default quota');
+
 echo "AuthTest passed.\n";

@@ -23,6 +23,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $s['admin_approval_required'] = !empty($_POST['admin_approval_required']);
         $s['maintenance_mode'] = !empty($_POST['maintenance_mode']);
         $s['default_theme'] = in_array($_POST['default_theme'] ?? 'dark', ['dark', 'light'], true) ? $_POST['default_theme'] : 'dark';
+        if (isset($_POST['default_user_quota_gb']) && (float) $_POST['default_user_quota_gb'] >= 0.1) {
+            $s['default_user_quota'] = (int) round(((float) $_POST['default_user_quota_gb']) * 1024 * 1024 * 1024);
+        }
         $exts = array_filter(array_map(static fn (string $e): string => strtolower(trim($e)), explode(',', (string) ($_POST['allowed_extensions'] ?? ''))));
         if (!empty($exts)) {
             $s['allowed_extensions'] = array_values($exts);
@@ -65,6 +68,7 @@ ob_start();
                 <option value="light" <?= ($settings['default_theme'] ?? 'dark') === 'light' ? 'selected' : '' ?>>Light</option>
             </select>
         </div>
+        <div class="field"><label for="default_user_quota_gb">Default storage limit for new users (GiB)</label><input class="input" id="default_user_quota_gb" name="default_user_quota_gb" type="number" step="0.1" min="0.1" value="<?= Security::e((string) round(((int) ($settings['default_user_quota'] ?? 10737418240)) / (1024 * 1024 * 1024), 2)) ?>"></div>
         <div class="field"><label for="allowed_ext">Allowed file extensions (comma-separated)</label><input class="input mono-meta" style="color:var(--text-primary);" id="allowed_ext" name="allowed_extensions" value="<?= Security::e(implode(', ', (array) ($settings['allowed_extensions'] ?? []))) ?>"></div>
         <div class="field"><label style="display:flex;align-items:center;gap:8px;cursor:pointer;"><input type="checkbox" name="registration_enabled" value="1" <?= !empty($settings['registration_enabled']) ? 'checked' : '' ?>><span>Enable public registration</span></label></div>
         <div class="field"><label style="display:flex;align-items:center;gap:8px;cursor:pointer;"><input type="checkbox" name="admin_approval_required" value="1" <?= !empty($settings['admin_approval_required']) ? 'checked' : '' ?>><span>Require administrator approval for new accounts</span></label></div>
