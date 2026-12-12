@@ -45,7 +45,7 @@ ob_start();
     <div class="glass-card">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
             <h2 style="font-size:1rem;">Recent uploads</h2>
-            <a href="/files.php" class="btn btn-sm btn-primary">Upload or browse</a>
+            <a href="/files" class="btn btn-sm btn-primary">Upload or browse</a>
         </div>
         <?php if (empty($stats['recent_uploads'])): ?>
             <p style="color:var(--text-muted);margin:0;">No uploads yet.</p>
@@ -56,7 +56,7 @@ ob_start();
                     <tbody>
                     <?php foreach ($stats['recent_uploads'] as $f): ?>
                         <tr>
-                            <td><a href="/preview.php?file=<?= Security::e(rawurlencode($f['id'])) ?>"><?= Security::e($f['original_name']) ?></a></td>
+                            <td><a href="/preview?file=<?= Security::e(rawurlencode($f['id'])) ?>"><?= Security::e($f['original_name']) ?></a></td>
                             <td class="mono-meta"><?= Security::e(Environment::formatBytes((int) $f['size'])) ?></td>
                             <td class="mono-meta"><?= Security::e(substr((string) $f['created_at'], 0, 10)) ?></td>
                         </tr>

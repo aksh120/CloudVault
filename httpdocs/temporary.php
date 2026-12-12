@@ -132,7 +132,7 @@ document.addEventListener('DOMContentLoaded', () => {
   document.querySelectorAll('.cv-temp-share').forEach((btn) => {
     btn.onclick = async () => {
       try {
-        const res = await window.CloudVault.api('/api/share.php', {
+        const res = await window.CloudVault.api('/api/share', {
           method: 'POST',
           body: { action: 'create', file_id: btn.dataset.id, one_time: btn.dataset.oneTime === '1', expires_hours: 24 },
         });
@@ -144,7 +144,7 @@ document.addEventListener('DOMContentLoaded', () => {
   document.querySelectorAll('.cv-temp-del').forEach((btn) => {
     btn.onclick = async () => {
       try {
-        await window.CloudVault.api('/api/delete.php', { method: 'POST', body: { type: 'file', id: btn.dataset.id, permanent: true } });
+        await window.CloudVault.api('/api/delete', { method: 'POST', body: { type: 'file', id: btn.dataset.id, permanent: true } });
         window.location.reload();
       } catch (e) { window.CloudVault.toast(e.message, 'error'); }
     };

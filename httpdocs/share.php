@@ -92,11 +92,11 @@ $csrf = Security::csrfToken();
         </div>
 
         <div style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:24px;">
-            <a class="btn btn-primary" href="/download.php?token=<?= Security::e(rawurlencode($token)) ?>">
+            <a class="btn btn-primary" href="/d/<?= Security::e(rawurlencode($token)) ?>">
                 <?= Icons::svg('download', 16) ?><span>Download file</span>
             </a>
             <?php if (empty($share['one_time'])): ?>
-                <a class="btn btn-ghost" href="/preview.php?token=<?= Security::e(rawurlencode($token)) ?>">
+                <a class="btn btn-ghost" href="/preview?token=<?= Security::e(rawurlencode($token)) ?>">
                     <?= Icons::svg('eye', 16) ?><span>Preview</span>
                 </a>
             <?php endif; ?>

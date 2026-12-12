@@ -13,7 +13,7 @@ use CloudVault\Security;
 AuthMiddleware::requireInstalled();
 
 if (AuthService::currentUser() !== null) {
-    Response::redirect('/dashboard.php');
+    Response::redirect('/dashboard');
 }
 
 $settings = JsonStore::read('settings', []);
@@ -44,7 +44,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     $success = 'Account created and pending administrator approval.';
                 } else {
                     AuthService::login((string) $_POST['username'], $password);
-                    Response::redirect('/dashboard.php');
+                    Response::redirect('/dashboard');
                 }
             } else {
                 $error = $res['error'] ?? 'Registration failed.';
@@ -77,7 +77,7 @@ $csrf = Security::csrfToken();
 
         <?php if (!$regEnabled): ?>
             <div class="alert alert-error">Public registration is currently disabled by the administrator.</div>
-            <a href="/login.php" class="btn btn-primary" style="width:100%;">Back to sign in</a>
+            <a href="/login" class="btn btn-primary" style="width:100%;">Back to sign in</a>
         <?php else: ?>
             <?php if ($error !== null): ?><div class="alert alert-error"><?= Security::e($error) ?></div><?php endif; ?>
             <?php if ($success !== null): ?><div class="alert alert-success"><?= Security::e($success) ?></div><?php endif; ?>
@@ -103,7 +103,7 @@ $csrf = Security::csrfToken();
                 <button type="submit" class="btn btn-primary" style="width:100%;">Create account</button>
             </form>
             <p style="margin:16px 0 0;color:var(--text-muted);font-size:0.875rem;">
-                Already have an account? <a href="/login.php">Sign in</a>
+                Already have an account? <a href="/login">Sign in</a>
             </p>
         <?php endif; ?>
     </div>

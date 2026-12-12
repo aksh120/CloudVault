@@ -13,7 +13,7 @@ use CloudVault\Security;
 AuthMiddleware::requireInstalled();
 
 if (AuthService::currentUser() !== null) {
-    Response::redirect('/dashboard.php');
+    Response::redirect('/dashboard');
 }
 
 $settings = JsonStore::read('settings', []);
@@ -30,7 +30,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     } else {
         $res = AuthService::login((string) ($_POST['identifier'] ?? ''), (string) ($_POST['password'] ?? ''));
         if ($res['success']) {
-            Response::redirect('/dashboard.php');
+            Response::redirect('/dashboard');
         }
         $error = $res['error'] ?? 'Sign in failed.';
     }
@@ -77,7 +77,7 @@ $csrf = Security::csrfToken();
 
         <?php if ($regEnabled): ?>
             <p style="margin:16px 0 0;color:var(--text-muted);font-size:0.875rem;">
-                No account yet? <a href="/register.php">Create account</a>
+                No account yet? <a href="/register">Create account</a>
             </p>
         <?php endif; ?>
     </div>

@@ -37,7 +37,7 @@
     });
 
     try {
-      const res = await window.CloudVault.api('/api/files.php?' + params.toString());
+      const res = await window.CloudVault.api('/api/files?' + params.toString());
       renderBreadcrumbs(res.data.breadcrumbs || []);
       renderItems(res.data.folders || [], res.data.files || []);
     } catch (err) {
@@ -94,12 +94,12 @@
     if (type === 'folder') {
       return `
         <button class="btn btn-sm btn-ghost" data-act="rename" data-type="folder" data-id="${item.id}" data-name="${window.CloudVault.escapeHtml(item.name)}">Rename</button>
-        <a class="btn btn-sm btn-ghost" href="/api/zip.php?folder_ids=${encodeURIComponent(item.id)}">ZIP</a>
+        <a class="btn btn-sm btn-ghost" href="/api/zip?folder_ids=${encodeURIComponent(item.id)}">ZIP</a>
         <button class="btn btn-sm btn-danger" data-act="trash" data-type="folder" data-id="${item.id}">Trash</button>
       `;
     }
     return `
-      <a class="btn btn-sm btn-ghost" href="/preview.php?file=${encodeURIComponent(item.id)}">Preview</a>
+      <a class="btn btn-sm btn-ghost" href="/preview?file=${encodeURIComponent(item.id)}">Preview</a>
       <button class="btn btn-sm btn-ghost" data-act="share" data-id="${item.id}" data-name="${window.CloudVault.escapeHtml(item.original_name)}">Share</button>
       <button class="btn btn-sm btn-ghost" data-act="rename" data-type="file" data-id="${item.id}" data-name="${window.CloudVault.escapeHtml(item.original_name)}">Rename</button>
       <button class="btn btn-sm btn-ghost" data-act="copy" data-type="file" data-id="${item.id}">Copy</button>
@@ -116,7 +116,7 @@
     const isImg = type === 'file' && ['jpg', 'jpeg', 'png', 'gif', 'webp'].includes((item.extension || '').toLowerCase());
     const thumb = type === 'folder'
       ? '<svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg>'
-      : (isImg ? `<img src="/preview.php?file=${encodeURIComponent(item.id)}&raw=1" alt="">` : `<span class="mono-meta" style="font-weight:500;">${window.CloudVault.escapeHtml((item.extension || 'FILE').toUpperCase())}</span>`);
+      : (isImg ? `<img src="/preview?file=${encodeURIComponent(item.id)}&raw=1" alt="">` : `<span class="mono-meta" style="font-weight:500;">${window.CloudVault.escapeHtml((item.extension || 'FILE').toUpperCase())}</span>`);
 
     return `
       <div class="file-card ${isSel ? 'selected' : ''}">
@@ -174,25 +174,25 @@
           const newName = prompt('Enter new name:', btn.dataset.name || '');
           if (!newName) return;
           try {
-            await window.CloudVault.api('/api/rename.php', { method: 'POST', body: { type, id, name: newName } });
+            await window.CloudVault.api('/api/rename', { method: 'POST', body: { type, id, name: newName } });
             window.CloudVault.toast('Renamed.', 'success');
             loadItems();
           } catch (e) { window.CloudVault.toast(e.message, 'error'); }
         } else if (act === 'copy') {
           try {
-            await window.CloudVault.api('/api/copy.php', { method: 'POST', body: { type, id, target_folder_id: currentFolderId } });
+            await window.CloudVault.api('/api/copy', { method: 'POST', body: { type, id, target_folder_id: currentFolderId } });
             window.CloudVault.toast('Copied.', 'success');
             loadItems();
           } catch (e) { window.CloudVault.toast(e.message, 'error'); }
         } else if (act === 'trash') {
           try {
-            await window.CloudVault.api('/api/delete.php', { method: 'POST', body: { type, id, permanent: false } });
+            await window.CloudVault.api('/api/delete', { method: 'POST', body: { type, id, permanent: false } });
             window.CloudVault.toast('Moved to Trash.', 'info');
             loadItems();
           } catch (e) { window.CloudVault.toast(e.message, 'error'); }
         } else if (act === 'restore') {
           try {
-            await window.CloudVault.api('/api/restore.php', { method: 'POST', body: { type, id } });
+            await window.CloudVault.api('/api/restore', { method: 'POST', body: { type, id } });
             window.CloudVault.toast('Restored.', 'success');
             loadItems();
           } catch (e) { window.CloudVault.toast(e.message, 'error'); }
@@ -200,7 +200,7 @@
           const ok = await window.CloudVault.confirmDialog('Delete Permanently', 'This cannot be undone. Delete permanently?');
           if (!ok) return;
           try {
-            await window.CloudVault.api('/api/delete.php', { method: 'POST', body: { type, id, permanent: true } });
+            await window.CloudVault.api('/api/delete', { method: 'POST', body: { type, id, permanent: true } });
             window.CloudVault.toast('Permanently deleted.', 'success');
             loadItems();
           } catch (e) { window.CloudVault.toast(e.message, 'error'); }
@@ -226,7 +226,7 @@
       e.preventDefault();
       const fd = new FormData(e.target);
       try {
-        const res = await window.CloudVault.api('/api/share.php', {
+        const res = await window.CloudVault.api('/api/share', {
           method: 'POST',
           body: {
             action: 'create',
@@ -264,7 +264,7 @@
     const name = prompt('Folder name:');
     if (!name) return;
     try {
-      await window.CloudVault.api('/api/folders.php', { method: 'POST', body: { name, parent_id: currentFolderId } });
+      await window.CloudVault.api('/api/folders', { method: 'POST', body: { name, parent_id: currentFolderId } });
       window.CloudVault.toast('Folder created.', 'success');
       loadItems();
     } catch (e) { window.CloudVault.toast(e.message, 'error'); }
@@ -282,16 +282,16 @@
 
   document.getElementById('cv-bulk-clear')?.addEventListener('click', () => { selected.clear(); updateBulkBar(); loadItems(); });
   document.getElementById('cv-bulk-delete')?.addEventListener('click', async () => {
-    await window.CloudVault.api('/api/delete.php', { method: 'POST', body: { items: Array.from(selected.values()), permanent: false } });
+    await window.CloudVault.api('/api/delete', { method: 'POST', body: { items: Array.from(selected.values()), permanent: false } });
     selected.clear(); updateBulkBar(); loadItems();
   });
   document.getElementById('cv-bulk-restore')?.addEventListener('click', async () => {
-    await window.CloudVault.api('/api/restore.php', { method: 'POST', body: { items: Array.from(selected.values()) } });
+    await window.CloudVault.api('/api/restore', { method: 'POST', body: { items: Array.from(selected.values()) } });
     selected.clear(); updateBulkBar(); loadItems();
   });
   document.getElementById('cv-bulk-purge')?.addEventListener('click', async () => {
     if (!await window.CloudVault.confirmDialog('Delete Permanently', 'Delete all selected items permanently?')) return;
-    await window.CloudVault.api('/api/delete.php', { method: 'POST', body: { items: Array.from(selected.values()), permanent: true } });
+    await window.CloudVault.api('/api/delete', { method: 'POST', body: { items: Array.from(selected.values()), permanent: true } });
     selected.clear(); updateBulkBar(); loadItems();
   });
   document.getElementById('cv-bulk-zip')?.addEventListener('click', () => {
@@ -301,7 +301,7 @@
       if (item.type === 'folder') folderIds.push(item.id);
       else fileIds.push(item.id);
     }
-    window.location.href = `/api/zip.php?file_ids=${encodeURIComponent(fileIds.join(','))}&folder_ids=${encodeURIComponent(folderIds.join(','))}`;
+    window.location.href = `/api/zip?file_ids=${encodeURIComponent(fileIds.join(','))}&folder_ids=${encodeURIComponent(folderIds.join(','))}`;
   });
 
   loadItems();

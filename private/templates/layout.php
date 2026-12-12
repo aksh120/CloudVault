@@ -35,7 +35,7 @@ $logoIcon = Branding::icon($settings);
 <div class="app-shell">
     <div id="cv-mobile-backdrop" class="mobile-backdrop"></div>
     <aside id="cv-sidebar" class="sidebar" aria-label="Primary Navigation">
-        <a href="/dashboard.php" class="brand-link">
+        <a href="/dashboard" class="brand-link">
             <div class="brand-mark">
                 <img src="<?= Security::e($logoIcon) ?>" alt="<?= Security::e($appName) ?>" style="width:100%;height:100%;object-fit:contain;border-radius:6px;">
             </div>
@@ -47,25 +47,25 @@ $logoIcon = Branding::icon($settings);
 
         <div class="nav-scroll">
             <div class="nav-section-title">Workspace</div>
-            <a class="nav-item <?= $activeNav === 'overview' ? 'active' : '' ?>" href="/dashboard.php"><?= Icons::svg('home', 16) ?><span class="nav-label">Overview</span></a>
-            <a class="nav-item <?= $activeNav === 'files' ? 'active' : '' ?>" href="/files.php"><?= Icons::svg('folder', 16) ?><span class="nav-label">My files</span></a>
-            <a class="nav-item <?= $activeNav === 'shared' ? 'active' : '' ?>" href="/shared.php"><?= Icons::svg('share', 16) ?><span class="nav-label">Shared links</span></a>
-            <a class="nav-item <?= $activeNav === 'temporary' ? 'active' : '' ?>" href="/temporary.php"><?= Icons::svg('clock', 16) ?><span class="nav-label">Temporary drops</span></a>
-            <a class="nav-item <?= $activeNav === 'trash' ? 'active' : '' ?>" href="/trash.php"><?= Icons::svg('trash', 16) ?><span class="nav-label">Trash</span></a>
-            <a class="nav-item <?= $activeNav === 'settings' ? 'active' : '' ?>" href="/settings.php"><?= Icons::svg('settings', 16) ?><span class="nav-label">Settings</span></a>
+            <a class="nav-item <?= $activeNav === 'overview' ? 'active' : '' ?>" href="/dashboard"><?= Icons::svg('home', 16) ?><span class="nav-label">Overview</span></a>
+            <a class="nav-item <?= $activeNav === 'files' ? 'active' : '' ?>" href="/files"><?= Icons::svg('folder', 16) ?><span class="nav-label">My files</span></a>
+            <a class="nav-item <?= $activeNav === 'shared' ? 'active' : '' ?>" href="/shared"><?= Icons::svg('share', 16) ?><span class="nav-label">Shared links</span></a>
+            <a class="nav-item <?= $activeNav === 'temporary' ? 'active' : '' ?>" href="/temporary"><?= Icons::svg('clock', 16) ?><span class="nav-label">Temporary drops</span></a>
+            <a class="nav-item <?= $activeNav === 'trash' ? 'active' : '' ?>" href="/trash"><?= Icons::svg('trash', 16) ?><span class="nav-label">Trash</span></a>
+            <a class="nav-item <?= $activeNav === 'settings' ? 'active' : '' ?>" href="/settings"><?= Icons::svg('settings', 16) ?><span class="nav-label">Settings</span></a>
 
             <?php if (($user['role'] ?? '') === 'admin'): ?>
                 <div class="nav-section-title">Administration</div>
-                <a class="nav-item <?= $activeNav === 'admin_overview' ? 'active' : '' ?>" href="/admin/index.php"><?= Icons::svg('shield', 16) ?><span class="nav-label">Admin overview</span></a>
-                <a class="nav-item <?= $activeNav === 'admin_users' ? 'active' : '' ?>" href="/admin/users.php"><?= Icons::svg('users', 16) ?><span class="nav-label">Users</span></a>
-                <a class="nav-item <?= $activeNav === 'admin_files' ? 'active' : '' ?>" href="/admin/files.php"><?= Icons::svg('file', 16) ?><span class="nav-label">All files</span></a>
-                <a class="nav-item <?= $activeNav === 'admin_shares' ? 'active' : '' ?>" href="/admin/shares.php"><?= Icons::svg('share', 16) ?><span class="nav-label">Sharing links</span></a>
-                <a class="nav-item <?= $activeNav === 'admin_storage' ? 'active' : '' ?>" href="/admin/storage.php"><?= Icons::svg('hard-drive', 16) ?><span class="nav-label">Storage</span></a>
-                <a class="nav-item <?= $activeNav === 'admin_analytics' ? 'active' : '' ?>" href="/admin/analytics.php"><?= Icons::svg('bar-chart', 16) ?><span class="nav-label">Analytics</span></a>
-                <a class="nav-item <?= $activeNav === 'admin_logs' ? 'active' : '' ?>" href="/admin/logs.php"><?= Icons::svg('eye', 16) ?><span class="nav-label">Activity logs</span></a>
-                <a class="nav-item <?= $activeNav === 'admin_security' ? 'active' : '' ?>" href="/admin/security.php"><?= Icons::svg('lock', 16) ?><span class="nav-label">Security</span></a>
-                <a class="nav-item <?= $activeNav === 'admin_settings' ? 'active' : '' ?>" href="/admin/settings.php"><?= Icons::svg('settings', 16) ?><span class="nav-label">Website settings</span></a>
-                <a class="nav-item <?= $activeNav === 'admin_backup' ? 'active' : '' ?>" href="/admin/backup.php"><?= Icons::svg('download', 16) ?><span class="nav-label">Backups</span></a>
+                <a class="nav-item <?= $activeNav === 'admin_overview' ? 'active' : '' ?>" href="/admin/"><?= Icons::svg('shield', 16) ?><span class="nav-label">Admin overview</span></a>
+                <a class="nav-item <?= $activeNav === 'admin_users' ? 'active' : '' ?>" href="/admin/users"><?= Icons::svg('users', 16) ?><span class="nav-label">Users</span></a>
+                <a class="nav-item <?= $activeNav === 'admin_files' ? 'active' : '' ?>" href="/admin/files"><?= Icons::svg('file', 16) ?><span class="nav-label">All files</span></a>
+                <a class="nav-item <?= $activeNav === 'admin_shares' ? 'active' : '' ?>" href="/admin/shares"><?= Icons::svg('share', 16) ?><span class="nav-label">Sharing links</span></a>
+                <a class="nav-item <?= $activeNav === 'admin_storage' ? 'active' : '' ?>" href="/admin/storage"><?= Icons::svg('hard-drive', 16) ?><span class="nav-label">Storage</span></a>
+                <a class="nav-item <?= $activeNav === 'admin_analytics' ? 'active' : '' ?>" href="/admin/analytics"><?= Icons::svg('bar-chart', 16) ?><span class="nav-label">Analytics</span></a>
+                <a class="nav-item <?= $activeNav === 'admin_logs' ? 'active' : '' ?>" href="/admin/logs"><?= Icons::svg('eye', 16) ?><span class="nav-label">Activity logs</span></a>
+                <a class="nav-item <?= $activeNav === 'admin_security' ? 'active' : '' ?>" href="/admin/security"><?= Icons::svg('lock', 16) ?><span class="nav-label">Security</span></a>
+                <a class="nav-item <?= $activeNav === 'admin_settings' ? 'active' : '' ?>" href="/admin/settings"><?= Icons::svg('settings', 16) ?><span class="nav-label">Website settings</span></a>
+                <a class="nav-item <?= $activeNav === 'admin_backup' ? 'active' : '' ?>" href="/admin/backup"><?= Icons::svg('download', 16) ?><span class="nav-label">Backups</span></a>
             <?php endif; ?>
         </div>
 
@@ -89,8 +89,8 @@ $logoIcon = Branding::icon($settings);
             </div>
             <div class="topbar-right">
                 <button type="button" id="cv-theme-toggle" class="btn btn-icon" aria-label="Toggle theme" title="Toggle theme"><?= Icons::svg('sun', 16) ?></button>
-                <a href="/profile.php" class="btn btn-ghost btn-sm"><?= Icons::svg('user', 16) ?><span><?= Security::e($user['username']) ?></span></a>
-                <form method="post" action="/logout.php" style="margin:0;">
+                <a href="/profile" class="btn btn-ghost btn-sm"><?= Icons::svg('user', 16) ?><span><?= Security::e($user['username']) ?></span></a>
+                <form method="post" action="/logout" style="margin:0;">
                     <input type="hidden" name="csrf_token" value="<?= Security::e($csrf) ?>">
                     <button type="submit" class="btn btn-icon" aria-label="Sign out" title="Sign out"><?= Icons::svg('log-out', 16) ?></button>
                 </form>

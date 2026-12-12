@@ -24,7 +24,7 @@ ob_start();
     <?php if (empty($shares)): ?>
         <div class="empty-state">
             <h3>No shared links</h3>
-            <p>Share any file from <a href="/files.php">My files</a> to generate a link or QR code.</p>
+            <p>Share any file from <a href="/files">My files</a> to generate a link or QR code.</p>
         </div>
     <?php else: ?>
         <div class="table-wrap">
@@ -76,7 +76,7 @@ document.querySelectorAll('.cv-revoke-share').forEach((btn) => {
   btn.onclick = async () => {
     if (!await window.CloudVault.confirmDialog('Revoke link', 'Anyone with this link will immediately lose access.')) return;
     try {
-      await window.CloudVault.api('/api/share.php', { method: 'POST', body: { action: 'revoke', share_id: btn.dataset.id } });
+      await window.CloudVault.api('/api/share', { method: 'POST', body: { action: 'revoke', share_id: btn.dataset.id } });
       window.location.reload();
     } catch (e) { window.CloudVault.toast(e.message, 'error'); }
   };

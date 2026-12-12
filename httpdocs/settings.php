@@ -39,7 +39,7 @@ ob_start();
         </div>
         <div style="display:flex;gap:12px;">
             <button type="submit" class="btn btn-primary">Save preferences</button>
-            <a href="/profile.php" class="btn btn-ghost">Account and password</a>
+            <a href="/profile" class="btn btn-ghost">Account and password</a>
         </div>
     </form>
 </div>

@@ -27,7 +27,7 @@ if (!empty($_GET['file']) && $currentUser !== null) {
     if ($file === null && ($currentUser['role'] ?? '') === 'admin' && !empty($_GET['owner'])) {
         $file = FileService::get((string) $_GET['owner'], (string) $_GET['file']);
     }
-    $downloadUrl = '/preview.php?file=' . rawurlencode((string) $_GET['file']) . '&raw=1&download=1';
+    $downloadUrl = '/preview?file=' . rawurlencode((string) $_GET['file']) . '&raw=1&download=1';
 } elseif (!empty($_GET['token'])) {
     $token = (string) $_GET['token'];
     $resolved = ShareService::resolve($token);
@@ -46,7 +46,7 @@ if (!empty($_GET['file']) && $currentUser !== null) {
         }
         if (empty($share['one_time'])) {
             $file = $resolved['file'];
-            $downloadUrl = '/download.php?token=' . rawurlencode($token);
+            $downloadUrl = '/d/' . rawurlencode($token);
         }
     }
 }
@@ -72,8 +72,8 @@ if (!empty($_GET['raw'])) {
 }
 
 $rawQuery = !empty($_GET['file'])
-    ? '/preview.php?file=' . rawurlencode((string) $_GET['file']) . '&raw=1'
-    : '/preview.php?token=' . rawurlencode((string) $_GET['token']) . '&raw=1';
+    ? '/preview?file=' . rawurlencode((string) $_GET['file']) . '&raw=1'
+    : '/preview?token=' . rawurlencode((string) $_GET['token']) . '&raw=1';
 ?>
 <!DOCTYPE html>
 <html lang="en" data-theme="<?= Security::e($currentUser['theme'] ?? 'dark') ?>">
@@ -100,7 +100,7 @@ $rawQuery = !empty($_GET['file'])
             </div>
         </div>
         <div style="display:flex;gap:8px;">
-            <?php if ($currentUser): ?><a href="/files.php" class="btn btn-ghost btn-sm">Back to files</a><?php endif; ?>
+            <?php if ($currentUser): ?><a href="/files" class="btn btn-ghost btn-sm">Back to files</a><?php endif; ?>
             <a href="<?= Security::e($downloadUrl) ?>" class="btn btn-primary btn-sm"><?= Icons::svg('download', 16) ?><span>Download</span></a>
         </div>
     </div>

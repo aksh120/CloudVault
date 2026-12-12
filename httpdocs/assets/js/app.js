@@ -141,7 +141,7 @@ window.CloudVault = (() => {
         html.setAttribute('data-theme', next);
         localStorage.setItem('cv_theme', next);
         try {
-          await api('/api/profile.php', { method: 'POST', body: { action: 'theme', theme: next } });
+          await api('/api/profile', { method: 'POST', body: { action: 'theme', theme: next } });
         } catch (_) {}
       });
     }

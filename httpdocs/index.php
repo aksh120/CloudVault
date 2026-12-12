@@ -12,12 +12,12 @@ use CloudVault\Response;
 use CloudVault\Security;
 
 if (!Config::isInstalled()) {
-    Response::redirect('/install.php');
+    Response::redirect('/install');
 }
 
 $user = AuthService::currentUser();
 if ($user !== null) {
-    Response::redirect('/dashboard.php');
+    Response::redirect('/dashboard');
 }
 
 $settings = JsonStore::read('settings', []);
@@ -100,9 +100,9 @@ $wordmark = Branding::wordmark($settings);
             <img src="<?= Security::e($wordmark) ?>" alt="<?= Security::e($appName) ?>" style="height:32px;width:auto;border-radius:6px;display:block;">
         </a>
         <div class="header-actions">
-            <a href="/login.php" class="header-link">Sign in</a>
+            <a href="/login" class="header-link">Sign in</a>
             <?php if ($regEnabled): ?>
-                <a href="/register.php" class="btn btn-primary btn-sm">Create account</a>
+                <a href="/register" class="btn btn-primary btn-sm">Create account</a>
             <?php endif; ?>
         </div>
     </header>
@@ -114,9 +114,9 @@ $wordmark = Branding::wordmark($settings);
                 <h1>Private file storage and link sharing on your own server</h1>
                 <p>Organize folders, stream media, and send expiring or one-time download links without external databases or third-party cloud storage.</p>
                 <div class="hero-actions">
-                    <a href="/login.php" class="btn btn-primary">Open vault</a>
+                    <a href="/login" class="btn btn-primary">Open vault</a>
                     <?php if ($regEnabled): ?>
-                        <a href="/register.php" class="btn btn-ghost">Create account</a>
+                        <a href="/register" class="btn btn-ghost">Create account</a>
                     <?php endif; ?>
                 </div>
             </div>

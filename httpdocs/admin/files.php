@@ -44,7 +44,7 @@ ob_start();
                     <td class="mono-meta"><?= Security::e(Environment::formatBytes((int) $f['size'])) ?></td>
                     <td><?= !empty($f['trashed']) ? '<span class="badge badge-danger">Trashed</span>' : (!empty($f['is_temporary']) ? '<span class="badge badge-warning">Temporary</span>' : '<span class="badge badge-success">Active</span>') ?></td>
                     <td style="display:flex;gap:8px;">
-                        <a class="btn btn-sm btn-ghost" href="/preview.php?file=<?= Security::e(rawurlencode($f['id'])) ?>&owner=<?= Security::e(rawurlencode($f['user_id'])) ?>">Preview</a>
+                        <a class="btn btn-sm btn-ghost" href="/preview?file=<?= Security::e(rawurlencode($f['id'])) ?>&owner=<?= Security::e(rawurlencode($f['user_id'])) ?>">Preview</a>
                         <form method="post" onsubmit="return confirm('Permanently delete this file?');">
                             <input type="hidden" name="csrf_token" value="<?= Security::e($csrf) ?>">
                             <input type="hidden" name="action" value="delete">

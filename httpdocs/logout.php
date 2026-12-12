@@ -11,4 +11,4 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     AuthMiddleware::requireCsrf(false);
     AuthService::logout();
 }
-Response::redirect('/login.php');
+Response::redirect('/login');

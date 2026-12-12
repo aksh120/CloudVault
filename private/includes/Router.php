@@ -32,16 +32,16 @@ final class Router
 
     public static function shareUrl(string $tokenOrAlias): string
     {
-        return self::baseUrl() . '/share.php?token=' . rawurlencode($tokenOrAlias);
+        return self::baseUrl() . '/s/' . rawurlencode($tokenOrAlias);
     }
 
     public static function downloadUrl(string $tokenOrAlias): string
     {
-        return self::baseUrl() . '/download.php?token=' . rawurlencode($tokenOrAlias);
+        return self::baseUrl() . '/d/' . rawurlencode($tokenOrAlias);
     }
 
     public static function embedUrl(string $tokenOrAlias): string
     {
-        return self::baseUrl() . '/embed.php?token=' . rawurlencode($tokenOrAlias);
+        return self::baseUrl() . '/e/' . rawurlencode($tokenOrAlias);
     }
 }

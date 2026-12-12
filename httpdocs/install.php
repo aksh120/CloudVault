@@ -31,7 +31,7 @@ if (InstallerService::isLocked()) {
             <div class="mono-meta" style="margin-bottom:8px;">403 &middot; Locked</div>
             <h1 style="font-size:1.375rem;margin-bottom:8px;">Installation locked</h1>
             <p style="color:var(--text-secondary);margin:0 0 24px;font-size:0.9375rem;">CloudVault is already installed and the setup wizard has been disabled.</p>
-            <a class="btn btn-primary" href="/login.php">Sign in</a>
+            <a class="btn btn-primary" href="/login">Sign in</a>
         </div>
     </body>
     </html>
@@ -101,7 +101,7 @@ $csrf = Security::csrfToken();
         <div class="glass-card">
             <div class="alert alert-success">CloudVault is installed and the setup wizard is now locked.</div>
             <p style="color:var(--text-secondary);margin:0 0 20px;">JSON storage, configuration, branding, and the administrator account are ready.</p>
-            <a class="btn btn-primary" href="/login.php">Continue to sign in</a>
+            <a class="btn btn-primary" href="/login">Continue to sign in</a>
         </div>
     <?php else: ?>
         <?php if ($error !== null): ?>

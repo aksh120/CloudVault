@@ -151,7 +151,7 @@ window.CloudVaultUploader = (() => {
         pump();
       });
 
-      xhr.open('POST', '/api/upload.php', true);
+      xhr.open('POST', '/api/upload', true);
       xhr.setRequestHeader('X-CSRF-Token', window.CloudVault.getCsrf());
       xhr.send(formData);
     }

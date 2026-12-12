@@ -1,4 +1,4 @@
-# CloudVault — Public Web Root Security & Routing
+# CloudVault — Public Web Root Security & Clean Extensionless URLs
 Options -Indexes -MultiViews
 ServerSignature Off
 
@@ -20,13 +20,22 @@ ServerSignature Off
     </IfModule>
 </FilesMatch>
 
-# Prevent PHP execution inside assets
 <IfModule mod_rewrite.c>
     RewriteEngine On
 
+    # Prevent PHP execution inside assets
     RewriteRule ^assets/.*\.(php|phtml|php[3-8]|phar)$ - [F,L,NC]
 
-    # Clean URLs for sharing & embeds (optional; query-string URLs also work)
+    # Redirect explicit GET/HEAD .php requests to extensionless URLs
+    RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$
+    RewriteCond %{THE_REQUEST} \s/+index\.php[\s?] [NC]
+    RewriteRule ^index\.php$ / [R=301,L]
+
+    RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$
+    RewriteCond %{THE_REQUEST} \s/+([^.\s?]+)\.php[\s?] [NC]
+    RewriteRule ^(.+)\.php$ /$1 [R=301,L]
+
+    # Clean URLs for sharing & embeds
     RewriteCond %{REQUEST_FILENAME} !-f
     RewriteCond %{REQUEST_FILENAME} !-d
     RewriteRule ^s/([A-Za-z0-9_-]+)/?$ share.php?token=$1 [L,QSA]
@@ -38,6 +47,12 @@ ServerSignature Off
     RewriteCond %{REQUEST_FILENAME} !-f
     RewriteCond %{REQUEST_FILENAME} !-d
     RewriteRule ^e/([A-Za-z0-9_-]+)/?$ embed.php?token=$1 [L,QSA]
+
+    # Internally resolve extensionless URLs to .php files
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteCond %{REQUEST_FILENAME}.php -f
+    RewriteRule ^(.+?)/?$ $1.php [L,QSA]
 </IfModule>
 
-ErrorDocument 404 /404.php
+ErrorDocument 404 /404
