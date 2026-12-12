@@ -43,7 +43,7 @@ $csrf = Security::csrfToken();
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Sign in — <?= Security::e($appName) ?></title>
+    <title>Sign in - <?= Security::e($appName) ?></title>
     <link rel="icon" href="<?= Security::e($favicon) ?>">
     <link rel="stylesheet" href="/assets/css/theme.css">
     <link rel="stylesheet" href="/assets/css/components.css">

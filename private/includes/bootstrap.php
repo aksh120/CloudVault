@@ -70,7 +70,7 @@ set_exception_handler(static function (\Throwable $e) use ($debug): void {
                 'error_code' => 'INTERNAL_ERROR',
             ]);
         } else {
-            echo '<!DOCTYPE html><html><head><meta charset="utf-8"><title>Server Error</title></head><body><h1>500 — Internal Server Error</h1><p>' . ($debug ? htmlspecialchars($e->getMessage(), ENT_QUOTES, 'UTF-8') : 'An unexpected error occurred.') . '</p></body></html>';
+            echo '<!DOCTYPE html><html><head><meta charset="utf-8"><title>Server Error</title></head><body><h1>500 - Internal Server Error</h1><p>' . ($debug ? htmlspecialchars($e->getMessage(), ENT_QUOTES, 'UTF-8') : 'An unexpected error occurred.') . '</p></body></html>';
         }
     }
     exit(1);

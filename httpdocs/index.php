@@ -33,7 +33,7 @@ $wordmark = Branding::wordmark($settings);
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title><?= Security::e($appName) ?> — <?= Security::e($tagline) ?></title>
+    <title><?= Security::e($appName) ?> - <?= Security::e($tagline) ?></title>
     <link rel="icon" href="<?= Security::e($favicon) ?>">
     <link rel="stylesheet" href="/assets/css/theme.css">
     <link rel="stylesheet" href="/assets/css/components.css">

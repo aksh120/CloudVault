@@ -25,7 +25,7 @@ $logoIcon = Branding::icon($settings);
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="<?= Security::e($csrf) ?>">
-    <title><?= Security::e($pageTitle) ?> — <?= Security::e($appName) ?></title>
+    <title><?= Security::e($pageTitle) ?> - <?= Security::e($appName) ?></title>
     <link rel="icon" href="<?= Security::e($favicon) ?>">
     <link rel="stylesheet" href="/assets/css/theme.css">
     <link rel="stylesheet" href="/assets/css/layout.css">

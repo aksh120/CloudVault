@@ -48,7 +48,7 @@ final class AuthMiddleware
                 Response::error('Administrator access required.', 'FORBIDDEN', 403);
             }
             http_response_code(403);
-            echo '<!DOCTYPE html><html><head><meta charset="utf-8"><title>403 Forbidden</title></head><body style="background:#0E0F12;color:#F3F4F6;font-family:Poppins,sans-serif;display:grid;place-items:center;min-height:100vh;"><div><h1>403 — Forbidden</h1><p>You do not have permission to access this resource.</p><a href="/dashboard" style="color:#818CF8;">Return to Dashboard</a></div></body></html>';
+            echo '<!DOCTYPE html><html><head><meta charset="utf-8"><title>403 Forbidden</title></head><body style="background:#0E0F12;color:#F3F4F6;font-family:Poppins,sans-serif;display:grid;place-items:center;min-height:100vh;"><div><h1>403 - Forbidden</h1><p>You do not have permission to access this resource.</p><a href="/dashboard" style="color:#818CF8;">Return to Dashboard</a></div></body></html>';
             exit;
         }
         return $user;

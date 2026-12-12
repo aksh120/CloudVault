@@ -2,8 +2,8 @@
 declare(strict_types=1);
 
 $root = dirname(__DIR__);
-$standardZip = $root . '/CloudVault-v1.0.0-Plesk.zip';
-$subdomainZip = $root . '/CloudVault-v1.0.0-Plesk-Subdomain.zip';
+$standardZip = $root . '/CloudVault-v1.0.0.zip';
+$subdomainZip = $root . '/CloudVault-v1.0.0-Subdomain.zip';
 
 $excludePrefixes = [
     '.git/',

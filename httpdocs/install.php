@@ -20,7 +20,7 @@ if (InstallerService::isLocked()) {
     <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
-        <title>Installer locked — CloudVault</title>
+        <title>Installer locked - CloudVault</title>
         <link rel="icon" href="<?= Security::e($favicon) ?>">
         <link rel="stylesheet" href="/assets/css/theme.css">
         <link rel="stylesheet" href="/assets/css/components.css">
