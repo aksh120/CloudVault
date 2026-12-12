@@ -4,15 +4,20 @@ declare(strict_types=1);
 require_once dirname(__DIR__) . '/private/includes/bootstrap.php';
 
 use CloudVault\AuthService;
+use CloudVault\Branding;
 use CloudVault\Environment;
 use CloudVault\FileService;
 use CloudVault\Icons;
+use CloudVault\JsonStore;
 use CloudVault\PreviewService;
 use CloudVault\Security;
 use CloudVault\ShareService;
 
 Security::sendHeaders(true);
 
+$settings = JsonStore::read('settings', []);
+$favicon = Branding::favicon($settings);
+$wordmark = Branding::wordmark($settings);
 $currentUser = AuthService::currentUser();
 $file = null;
 $downloadUrl = '';
@@ -76,11 +81,17 @@ $rawQuery = !empty($_GET['file'])
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Preview: <?= Security::e($file['original_name']) ?></title>
+    <link rel="icon" href="<?= Security::e($favicon) ?>">
     <link rel="stylesheet" href="/assets/css/theme.css">
     <link rel="stylesheet" href="/assets/css/components.css">
 </head>
 <body style="padding:24px;">
 <div style="max-width:1080px;margin:0 auto;">
+    <div style="margin-bottom:16px;">
+        <a href="/" style="display:inline-block;">
+            <img src="<?= Security::e($wordmark) ?>" alt="CloudVault" style="height:26px;width:auto;border-radius:6px;display:block;">
+        </a>
+    </div>
     <div class="glass-card" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;margin-bottom:16px;padding:16px 24px;">
         <div>
             <h1 style="font-size:1.125rem;margin-bottom:4px;word-break:break-word;"><?= Security::e($file['original_name']) ?></h1>

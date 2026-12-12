@@ -4,6 +4,7 @@ declare(strict_types=1);
 require_once dirname(__DIR__) . '/private/includes/bootstrap.php';
 
 use CloudVault\AuthService;
+use CloudVault\Branding;
 use CloudVault\Environment;
 use CloudVault\Icons;
 use CloudVault\JsonStore;
@@ -16,6 +17,8 @@ $resolved = ShareService::resolve($token);
 $settings = JsonStore::read('settings', []);
 $appName = (string) ($settings['app_name'] ?? 'CloudVault');
 $theme = (string) ($settings['default_theme'] ?? 'dark');
+$favicon = Branding::favicon($settings);
+$wordmark = Branding::wordmark($settings);
 $currentUser = AuthService::currentUser();
 
 $passwordError = null;
@@ -55,14 +58,15 @@ $csrf = Security::csrfToken();
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Shared file — <?= Security::e($appName) ?></title>
+    <link rel="icon" href="<?= Security::e($favicon) ?>">
     <link rel="stylesheet" href="/assets/css/theme.css">
     <link rel="stylesheet" href="/assets/css/components.css">
 </head>
 <body style="display:grid;place-items:center;min-height:100vh;padding:24px;">
 <div class="glass-card" style="max-width:480px;width:100%;">
     <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;padding-bottom:16px;border-bottom:1px solid var(--border-subtle);">
-        <a href="/" style="display:inline-flex;align-items:center;gap:8px;color:var(--text-secondary);font-size:0.875rem;">
-            <?= Icons::svg('cloud', 16) ?><span><?= Security::e($appName) ?></span>
+        <a href="/" style="display:inline-block;">
+            <img src="<?= Security::e($wordmark) ?>" alt="<?= Security::e($appName) ?>" style="height:26px;width:auto;border-radius:6px;display:block;">
         </a>
         <span class="mono-meta">Transfer</span>
     </div>

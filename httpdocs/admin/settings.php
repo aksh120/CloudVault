@@ -4,6 +4,7 @@ declare(strict_types=1);
 require_once dirname(__DIR__, 2) . '/private/includes/bootstrap.php';
 
 use CloudVault\AuthMiddleware;
+use CloudVault\Branding;
 use CloudVault\JsonStore;
 use CloudVault\Security;
 use CloudVault\View;
@@ -26,6 +27,21 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if (!empty($exts)) {
             $s['allowed_extensions'] = array_values($exts);
         }
+        if (!empty($_POST['reset_default_logos'])) {
+            $s['custom_logo_wordmark'] = null;
+            $s['custom_logo_icon'] = null;
+            $s['custom_favicon'] = null;
+        } else {
+            if (!empty($_FILES['logo_wordmark']) && ($fn = Branding::saveUploadedVariation($_FILES['logo_wordmark'], 'wordmark'))) {
+                $s['custom_logo_wordmark'] = $fn;
+            }
+            if (!empty($_FILES['logo_icon']) && ($fn = Branding::saveUploadedVariation($_FILES['logo_icon'], 'icon'))) {
+                $s['custom_logo_icon'] = $fn;
+            }
+            if (!empty($_FILES['logo_favicon']) && ($fn = Branding::saveUploadedVariation($_FILES['logo_favicon'], 'favicon'))) {
+                $s['custom_favicon'] = $fn;
+            }
+        }
         return $s;
     });
     $msg = 'Website settings saved.';
@@ -37,8 +53,8 @@ ob_start();
 ?>
 <?php if ($msg): ?><div class="alert alert-success"><?= Security::e($msg) ?></div><?php endif; ?>
 <div class="glass-card" style="max-width:640px;">
-    <h2 style="font-size:1rem;margin-bottom:16px;">Site configuration</h2>
-    <form method="post">
+    <h2 style="font-size:1rem;margin-bottom:16px;">Site configuration and branding</h2>
+    <form method="post" enctype="multipart/form-data">
         <input type="hidden" name="csrf_token" value="<?= Security::e($csrf) ?>">
         <div class="field"><label for="app_name">Application name</label><input class="input" id="app_name" name="app_name" value="<?= Security::e((string) ($settings['app_name'] ?? 'CloudVault')) ?>"></div>
         <div class="field"><label for="tagline">Tagline</label><input class="input" id="tagline" name="tagline" value="<?= Security::e((string) ($settings['tagline'] ?? '')) ?>"></div>
@@ -53,6 +69,10 @@ ob_start();
         <div class="field"><label style="display:flex;align-items:center;gap:8px;cursor:pointer;"><input type="checkbox" name="registration_enabled" value="1" <?= !empty($settings['registration_enabled']) ? 'checked' : '' ?>><span>Enable public registration</span></label></div>
         <div class="field"><label style="display:flex;align-items:center;gap:8px;cursor:pointer;"><input type="checkbox" name="admin_approval_required" value="1" <?= !empty($settings['admin_approval_required']) ? 'checked' : '' ?>><span>Require administrator approval for new accounts</span></label></div>
         <div class="field"><label style="display:flex;align-items:center;gap:8px;cursor:pointer;"><input type="checkbox" name="maintenance_mode" value="1" <?= !empty($settings['maintenance_mode']) ? 'checked' : '' ?>><span>Enable maintenance mode</span></label></div>
+        <div class="field"><label for="logo_wordmark">Custom wordmark logo (PNG/JPG/WEBP)</label><input class="input" id="logo_wordmark" name="logo_wordmark" type="file" accept=".png,.jpg,.jpeg,.webp" style="padding:8px;"></div>
+        <div class="field"><label for="logo_icon">Custom icon mark (PNG/JPG/WEBP)</label><input class="input" id="logo_icon" name="logo_icon" type="file" accept=".png,.jpg,.jpeg,.webp" style="padding:8px;"></div>
+        <div class="field"><label for="logo_favicon">Custom favicon (PNG/ICO/WEBP)</label><input class="input" id="logo_favicon" name="logo_favicon" type="file" accept=".png,.ico,.webp" style="padding:8px;"></div>
+        <div class="field"><label style="display:flex;align-items:center;gap:8px;cursor:pointer;"><input type="checkbox" name="reset_default_logos" value="1"><span>Restore default CloudVault logos</span></label></div>
         <button class="btn btn-primary" type="submit">Save settings</button>
     </form>
 </div>

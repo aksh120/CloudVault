@@ -89,11 +89,13 @@ final class InstallerService
             ],
             'blocked_extensions' => ['exe', 'bat', 'cmd', 'com', 'scr', 'pif', 'msi', 'vbs', 'ps1'],
             'custom_logo' => null,
+            'custom_logo_icon' => null,
+            'custom_logo_wordmark' => null,
             'custom_favicon' => null,
         ];
     }
 
-    public static function install(array $input): array
+    public static function install(array $input, array $files = []): array
     {
         if (self::isLocked()) {
             return ['success' => false, 'error' => 'CloudVault is already installed and locked.'];
@@ -178,7 +180,19 @@ final class InstallerService
             'aliases' => [],
         ]);
 
-        JsonStore::write('settings', self::defaultSettings($appName, $globalQuotaBytes));
+        $settings = self::defaultSettings($appName, $globalQuotaBytes);
+        if (($input['logo_mode'] ?? 'default') === 'custom') {
+            if (!empty($files['logo_icon'])) {
+                $settings['custom_logo_icon'] = Branding::saveUploadedVariation($files['logo_icon'], 'icon');
+            }
+            if (!empty($files['logo_wordmark'])) {
+                $settings['custom_logo_wordmark'] = Branding::saveUploadedVariation($files['logo_wordmark'], 'wordmark');
+            }
+            if (!empty($files['logo_favicon'])) {
+                $settings['custom_favicon'] = Branding::saveUploadedVariation($files['logo_favicon'], 'favicon');
+            }
+        }
+        JsonStore::write('settings', $settings);
 
         JsonStore::write('statistics', [
             'schema_version' => JsonStore::SCHEMA_VERSION,

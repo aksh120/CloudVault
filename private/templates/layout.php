@@ -1,6 +1,7 @@
 <?php
 declare(strict_types=1);
 
+use CloudVault\Branding;
 use CloudVault\Environment;
 use CloudVault\Icons;
 use CloudVault\JsonStore;
@@ -15,8 +16,8 @@ $csrf = Security::csrfToken();
 $usedBytes = (int) ($user['used_bytes'] ?? 0);
 $quotaBytes = max(1, (int) ($user['quota_bytes'] ?? 10737418240));
 $pct = min(100, (int) round(($usedBytes / $quotaBytes) * 100));
-$favicon = !empty($settings['custom_favicon']) ? '/assets/images/' . basename((string) $settings['custom_favicon']) : null;
-$logo = !empty($settings['custom_logo']) ? '/assets/images/' . basename((string) $settings['custom_logo']) : null;
+$favicon = Branding::favicon($settings);
+$logoIcon = Branding::icon($settings);
 ?>
 <!DOCTYPE html>
 <html lang="en" data-theme="<?= Security::e($theme) ?>">
@@ -25,9 +26,7 @@ $logo = !empty($settings['custom_logo']) ? '/assets/images/' . basename((string)
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="<?= Security::e($csrf) ?>">
     <title><?= Security::e($pageTitle) ?> — <?= Security::e($appName) ?></title>
-    <?php if ($favicon): ?>
-        <link rel="icon" href="<?= Security::e($favicon) ?>">
-    <?php endif; ?>
+    <link rel="icon" href="<?= Security::e($favicon) ?>">
     <link rel="stylesheet" href="/assets/css/theme.css">
     <link rel="stylesheet" href="/assets/css/layout.css">
     <link rel="stylesheet" href="/assets/css/components.css">
@@ -38,11 +37,7 @@ $logo = !empty($settings['custom_logo']) ? '/assets/images/' . basename((string)
     <aside id="cv-sidebar" class="sidebar" aria-label="Primary Navigation">
         <a href="/dashboard.php" class="brand-link">
             <div class="brand-mark">
-                <?php if ($logo): ?>
-                    <img src="<?= Security::e($logo) ?>" alt="<?= Security::e($appName) ?>" style="width:100%;height:100%;object-fit:cover;border-radius:8px;">
-                <?php else: ?>
-                    <?= Icons::svg('cloud', 16) ?>
-                <?php endif; ?>
+                <img src="<?= Security::e($logoIcon) ?>" alt="<?= Security::e($appName) ?>" style="width:100%;height:100%;object-fit:contain;border-radius:6px;">
             </div>
             <div class="brand-text">
                 <strong><?= Security::e($appName) ?></strong>

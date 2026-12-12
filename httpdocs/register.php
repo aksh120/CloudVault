@@ -5,7 +5,7 @@ require_once dirname(__DIR__) . '/private/includes/bootstrap.php';
 
 use CloudVault\AuthMiddleware;
 use CloudVault\AuthService;
-use CloudVault\Icons;
+use CloudVault\Branding;
 use CloudVault\JsonStore;
 use CloudVault\Response;
 use CloudVault\Security;
@@ -20,6 +20,8 @@ $settings = JsonStore::read('settings', []);
 $appName = (string) ($settings['app_name'] ?? 'CloudVault');
 $theme = (string) ($settings['default_theme'] ?? 'dark');
 $regEnabled = !empty($settings['registration_enabled']);
+$favicon = Branding::favicon($settings);
+$wordmark = Branding::wordmark($settings);
 $error = null;
 $success = null;
 
@@ -59,14 +61,15 @@ $csrf = Security::csrfToken();
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Create account — <?= Security::e($appName) ?></title>
+    <link rel="icon" href="<?= Security::e($favicon) ?>">
     <link rel="stylesheet" href="/assets/css/theme.css">
     <link rel="stylesheet" href="/assets/css/components.css">
 </head>
 <body style="display:grid;place-items:center;min-height:100vh;padding:24px;">
     <div class="glass-card" style="max-width:400px;width:100%;">
         <div style="margin-bottom:24px;">
-            <a href="/" style="display:inline-flex;align-items:center;gap:8px;color:var(--text-secondary);font-size:0.875rem;margin-bottom:16px;">
-                <?= Icons::svg('cloud', 16) ?><span><?= Security::e($appName) ?></span>
+            <a href="/" style="display:inline-block;margin-bottom:16px;">
+                <img src="<?= Security::e($wordmark) ?>" alt="<?= Security::e($appName) ?>" style="height:28px;width:auto;border-radius:6px;display:block;">
             </a>
             <h1 style="font-size:1.375rem;">Create account</h1>
             <p style="color:var(--text-muted);margin:4px 0 0;font-size:0.875rem;">Register on <?= Security::e($appName) ?></p>

@@ -4,6 +4,7 @@ declare(strict_types=1);
 require_once dirname(__DIR__) . '/private/includes/bootstrap.php';
 
 use CloudVault\AuthService;
+use CloudVault\Branding;
 use CloudVault\Config;
 use CloudVault\Icons;
 use CloudVault\JsonStore;
@@ -24,8 +25,8 @@ $appName = (string) ($settings['app_name'] ?? 'CloudVault');
 $tagline = (string) ($settings['tagline'] ?? 'Your files. Your cloud. Your control.');
 $theme = (string) ($settings['default_theme'] ?? 'dark');
 $regEnabled = !empty($settings['registration_enabled']);
-$favicon = !empty($settings['custom_favicon']) ? '/assets/images/' . basename((string) $settings['custom_favicon']) : null;
-$logo = !empty($settings['custom_logo']) ? '/assets/images/' . basename((string) $settings['custom_logo']) : null;
+$favicon = Branding::favicon($settings);
+$wordmark = Branding::wordmark($settings);
 ?>
 <!DOCTYPE html>
 <html lang="en" data-theme="<?= Security::e($theme) ?>">
@@ -33,7 +34,7 @@ $logo = !empty($settings['custom_logo']) ? '/assets/images/' . basename((string)
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title><?= Security::e($appName) ?> — <?= Security::e($tagline) ?></title>
-    <?php if ($favicon): ?><link rel="icon" href="<?= Security::e($favicon) ?>"><?php endif; ?>
+    <link rel="icon" href="<?= Security::e($favicon) ?>">
     <link rel="stylesheet" href="/assets/css/theme.css">
     <link rel="stylesheet" href="/assets/css/components.css">
     <style>
@@ -95,16 +96,9 @@ $logo = !empty($settings['custom_logo']) ? '/assets/images/' . basename((string)
 </head>
 <body>
     <header class="site-header">
-        <div class="brand-row">
-            <div class="brand-glyph">
-                <?php if ($logo): ?>
-                    <img src="<?= Security::e($logo) ?>" alt="<?= Security::e($appName) ?>" style="width:100%;height:100%;object-fit:cover;border-radius:8px;">
-                <?php else: ?>
-                    <?= Icons::svg('cloud', 16) ?>
-                <?php endif; ?>
-            </div>
-            <span style="font-weight:600;font-size:0.9375rem;"><?= Security::e($appName) ?></span>
-        </div>
+        <a href="/" class="brand-row" style="text-decoration:none;">
+            <img src="<?= Security::e($wordmark) ?>" alt="<?= Security::e($appName) ?>" style="height:32px;width:auto;border-radius:6px;display:block;">
+        </a>
         <div class="header-actions">
             <a href="/login.php" class="header-link">Sign in</a>
             <?php if ($regEnabled): ?>
