@@ -157,11 +157,11 @@ $csrf = Security::csrfToken();
                     <div class="mono-meta">Wordmark (header)</div>
                 </div>
                 <div class="logo-preview-box">
-                    <img src="<?= Security::e(Branding::DEFAULT_MARK) ?>" alt="Default transparent mark">
-                    <div class="mono-meta">Mark &amp; favicon</div>
+                    <img src="<?= Security::e(Branding::DEFAULT_FAVICON) ?>" alt="Default favicon">
+                    <div class="mono-meta">Favicon</div>
                 </div>
                 <div class="logo-preview-box">
-                    <img src="<?= Security::e(Branding::DEFAULT_ICON) ?>" alt="Default square icon">
+                    <img src="<?= Security::e(Branding::DEFAULT_ICON) ?>" alt="Default app icon">
                     <div class="mono-meta">App icon</div>
                 </div>
             </div>

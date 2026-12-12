@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="httpdocs/assets/images/logo-wordmark.jpg" alt="CloudVault" width="380">
+  <img src="httpdocs/assets/images/logo-wordmark.png" alt="CloudVault" width="380">
 </p>
 
 <h3 align="center">Your files. Your cloud. Your control.</h3>

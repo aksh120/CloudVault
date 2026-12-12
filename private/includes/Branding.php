@@ -6,8 +6,9 @@ namespace CloudVault;
 final class Branding
 {
     public const DEFAULT_MARK = '/assets/images/logo-mark.png';
-    public const DEFAULT_ICON = '/assets/images/logo-icon.jpg';
-    public const DEFAULT_WORDMARK = '/assets/images/logo-wordmark.jpg';
+    public const DEFAULT_ICON = '/assets/images/logo-mark.png';
+    public const DEFAULT_FAVICON = '/assets/images/logo-icon.jpg';
+    public const DEFAULT_WORDMARK = '/assets/images/logo-wordmark.png';
 
     public static function favicon(?array $settings = null): string
     {
@@ -15,7 +16,7 @@ final class Branding
         if (!empty($settings['custom_favicon'])) {
             return '/assets/images/' . basename((string) $settings['custom_favicon']);
         }
-        return self::DEFAULT_MARK;
+        return self::DEFAULT_FAVICON;
     }
 
     public static function icon(?array $settings = null): string
