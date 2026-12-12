@@ -8,6 +8,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+- Phase 08 File Preview: `PreviewService` (HTTP 206 Range streaming, safe MIME, escaped text/code) and `preview.php`.
+- Phase 07 File Sharing: `ShareService` (CSPRNG tokens, custom aliases, passwords, expirations, atomic one-time links), `QrCodeService` (local SVG), `api/share.php`, `shared.php`, `share.php`, `download.php`, `embed.php`, and `SharePreviewTest`.
 - Phase 06 File Management: `FolderService` (nested folders, breadcrumbs, cycle prevention), `FileService` (CRUD, trash/restore, search/filter/sort), `ZipService` (multi-file/folder ZIP streaming), `files.php`, `trash.php`, `files.js`, all file-management APIs, and `FileManagerTest`.
 - Phase 05 File Upload: `QuotaService` (atomic user + global capacity reservation), `UploadService` (500 MiB cap, MIME/extension validation, duplicate handling, random `.bin` storage), `api/upload.php`, `assets/js/uploader.js` (queued XHR uploader with speed/ETA/cancel/retry), and `UploadTest`.
 - Phase 04 UI/UX System: Dark & Light Glassmorphism CSS (`theme.css`, `layout.css`, `components.css`), vanilla JS UI engine (`app.js`), local Lucide-style SVG icons (`Icons.php`), shared layout shell, landing page (`index.php`), and `404.php`.
