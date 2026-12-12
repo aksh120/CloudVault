@@ -71,17 +71,6 @@ ob_start();
         </div>
     <?php endif; ?>
 </div>
-<script>
-document.querySelectorAll('.cv-revoke-share').forEach((btn) => {
-  btn.onclick = async () => {
-    if (!await window.CloudVault.confirmDialog('Revoke link', 'Anyone with this link will immediately lose access.')) return;
-    try {
-      await window.CloudVault.api('/api/share', { method: 'POST', body: { action: 'revoke', share_id: btn.dataset.id } });
-      window.location.reload();
-    } catch (e) { window.CloudVault.toast(e.message, 'error'); }
-  };
-});
-</script>
 <?php
 $content = ob_get_clean();
 View::render('layout', compact('user', 'pageTitle', 'activeNav', 'content'));

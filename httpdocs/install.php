@@ -167,11 +167,11 @@ $csrf = Security::csrfToken();
             </div>
             <div style="display:flex;gap:16px;flex-wrap:wrap;margin-bottom:16px;">
                 <label style="display:flex;align-items:center;gap:8px;cursor:pointer;font-size:0.875rem;">
-                    <input type="radio" name="logo_mode" value="default" checked onchange="document.getElementById('cv-custom-logos').style.display='none'">
+                    <input type="radio" name="logo_mode" value="default" <?= ($_POST['logo_mode'] ?? 'default') !== 'custom' ? 'checked' : '' ?>>
                     <span>Use default CloudVault logo</span>
                 </label>
                 <label style="display:flex;align-items:center;gap:8px;cursor:pointer;font-size:0.875rem;">
-                    <input type="radio" name="logo_mode" value="custom" onchange="document.getElementById('cv-custom-logos').style.display='grid'">
+                    <input type="radio" name="logo_mode" value="custom" <?= ($_POST['logo_mode'] ?? 'default') === 'custom' ? 'checked' : '' ?>>
                     <span>Upload custom logo variations</span>
                 </label>
             </div>
@@ -217,5 +217,6 @@ $csrf = Security::csrfToken();
         </form>
     <?php endif; ?>
 </div>
+<script src="/assets/js/install.js"></script>
 </body>
 </html>

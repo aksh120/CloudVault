@@ -62,7 +62,7 @@ ob_start();
                         <td class="mono-meta"><?= Security::e(Environment::formatBytes((int) $b['size'])) ?></td>
                         <td class="mono-meta"><?= Security::e(substr((string) $b['created_at'], 0, 19)) ?></td>
                         <td>
-                            <form method="post" onsubmit="return confirm('Restore this backup? Current JSON metadata will be replaced.');">
+                            <form method="post" data-confirm="Restore this backup? Current JSON metadata will be replaced.">
                                 <input type="hidden" name="csrf_token" value="<?= Security::e($csrf) ?>">
                                 <input type="hidden" name="action" value="restore">
                                 <input type="hidden" name="filename" value="<?= Security::e($b['filename']) ?>">

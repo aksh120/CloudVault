@@ -85,7 +85,7 @@ ob_start();
                     </td>
                     <td>
                         <?php if ($u['id'] !== $user['id']): ?>
-                            <form method="post" style="display:inline;" onsubmit="return confirm('Delete this user and all their files?');">
+                            <form method="post" style="display:inline;" data-confirm="Delete this user and all their files?">
                                 <input type="hidden" name="csrf_token" value="<?= Security::e($csrf) ?>">
                                 <input type="hidden" name="action" value="delete">
                                 <input type="hidden" name="target_id" value="<?= Security::e($u['id']) ?>">

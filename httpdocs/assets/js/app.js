@@ -145,6 +145,23 @@ window.CloudVault = (() => {
         } catch (_) {}
       });
     }
+    document.querySelectorAll('form[data-confirm]').forEach((form) => {
+      form.addEventListener('submit', (e) => {
+        if (!window.confirm(form.getAttribute('data-confirm') || 'Are you sure?')) {
+          e.preventDefault();
+        }
+      });
+    });
+
+    document.querySelectorAll('.cv-revoke-share').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        if (!await confirmDialog('Revoke link', 'Anyone with this link will immediately lose access.')) return;
+        try {
+          await api('/api/share', { method: 'POST', body: { action: 'revoke', share_id: btn.dataset.id } });
+          window.location.reload();
+        } catch (e) { toast(e.message, 'error'); }
+      });
+    });
   }
 
   document.addEventListener('DOMContentLoaded', initShell);
