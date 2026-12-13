@@ -1,7 +1,9 @@
 <?php
 declare(strict_types=1);
 
-require_once dirname(__DIR__) . '/private/includes/bootstrap.php';
+require_once is_file(__DIR__ . '/private/includes/bootstrap.php')
+    ? __DIR__ . '/private/includes/bootstrap.php'
+    : dirname(__DIR__) . '/private/includes/bootstrap.php';
 
 use CloudVault\AuthService;
 use CloudVault\Branding;
