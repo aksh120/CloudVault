@@ -186,6 +186,19 @@ final class ShareService
                 return $share;
             }
 
+            if (!empty($share['one_time']) && $isHeadOrRange) {
+                $isRealHead = strtoupper((string) ($_SERVER['REQUEST_METHOD'] ?? '')) === 'HEAD'
+                    || (PHP_SAPI === 'cli' && empty($_SERVER['HTTP_RANGE']));
+                if ($isRealHead) {
+                    $shareRecord = $share;
+                    $fileRecord = $file;
+                    $result = ['success' => true];
+                    return $share;
+                }
+                // GET with Range on a one-time link MUST still consume the link atomically
+                $isHeadOrRange = false;
+            }
+
             $now = gmdate('c');
             if (!$isHeadOrRange) {
                 $share['download_count'] = (int) ($share['download_count'] ?? 0) + 1;

@@ -73,7 +73,35 @@ final class BackupService
             self::removeDir($stage);
             return ['success' => false, 'error' => 'Cannot open backup archive.'];
         }
-        $zip->extractTo($stage);
+
+        // Validate every archive entry against Zip Slip and disallow unexpected/executable files
+        for ($i = 0; $i < $zip->numFiles; $i++) {
+            $entryName = (string) $zip->getNameIndex($i);
+            if ($entryName === '' || str_contains($entryName, "\0") || str_contains($entryName, '\\') || str_starts_with($entryName, '/') || str_contains($entryName, '..')) {
+                $zip->close();
+                self::removeDir($stage);
+                return ['success' => false, 'error' => 'Backup validation failed: unsafe archive entry path.'];
+            }
+            if (str_ends_with($entryName, '/')) {
+                continue;
+            }
+            $isAllowedData = (bool) preg_match('#^data/[a-zA-Z0-9_/-]+\.json$#', $entryName);
+            $isAllowedStorage = (bool) preg_match('#^storage/(users|temporary|trash|thumbnails)/[a-zA-Z0-9_/-]+\.bin$#', $entryName);
+            if (!$isAllowedData && !$isAllowedStorage) {
+                $zip->close();
+                self::removeDir($stage);
+                return ['success' => false, 'error' => 'Backup validation failed: disallowed file type in archive.'];
+            }
+
+            $destFile = $stage . '/' . $entryName;
+            @mkdir(dirname($destFile), 0750, true);
+            $content = $zip->getFromIndex($i);
+            if ($content === false || file_put_contents($destFile, $content) === false) {
+                $zip->close();
+                self::removeDir($stage);
+                return ['success' => false, 'error' => 'Backup extraction failed.'];
+            }
+        }
         $zip->close();
 
         // Validate mandatory JSON files before touching live data

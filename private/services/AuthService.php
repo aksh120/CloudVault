@@ -147,6 +147,7 @@ final class AuthService
         $_SESSION['user_id'] = $userId;
         $_SESSION['role'] = $matched['role'];
         $_SESSION['logged_in_at'] = time();
+        $_SESSION['_csrf_token'] = Security::randomToken(32);
 
         Logger::activity('auth.login', ['username' => $matched['username']], $userId);
 

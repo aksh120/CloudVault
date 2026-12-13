@@ -11,13 +11,19 @@ use CloudVault\ShareService;
 
 $token = (string) ($_GET['token'] ?? '');
 $method = strtoupper((string) ($_SERVER['REQUEST_METHOD'] ?? 'GET'));
-$isHeadOrRange = ($method === 'HEAD') || !empty($_SERVER['HTTP_RANGE']);
+$isHead = ($method === 'HEAD');
+$isHeadOrRange = $isHead || !empty($_SERVER['HTTP_RANGE']);
 $currentUser = AuthService::currentUser();
 
 $resolved = ShareService::resolve($token);
 $password = null;
 if ($resolved['valid'] && !empty($resolved['share']['id'])) {
-    $password = $_POST['password'] ?? ($_GET['password'] ?? ($_SESSION['share_unlocked_' . $resolved['share']['id']] ?? null));
+    $password = $_POST['password'] ?? ($_SESSION['share_unlocked_' . $resolved['share']['id']] ?? null);
+    if (!empty($resolved['share']['one_time']) && !$isHead) {
+        // Prevent Range-based replay on one-time links
+        unset($_SERVER['HTTP_RANGE']);
+        $isHeadOrRange = false;
+    }
 }
 
 $auth = ShareService::authorizeDownload($token, is_string($password) ? $password : null, $isHeadOrRange, $currentUser);

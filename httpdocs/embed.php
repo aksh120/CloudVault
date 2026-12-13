@@ -29,4 +29,4 @@ if (!is_file($path)) {
     exit;
 }
 
-PreviewService::streamFile($path, (string) $file['original_name'], (string) $file['mime_type'], false);
+PreviewService::streamFile($path, (string) $file['original_name'], PreviewService::safeMime($ext, (string) $file['mime_type']), false);

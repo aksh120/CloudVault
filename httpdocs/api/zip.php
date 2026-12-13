@@ -4,11 +4,18 @@ declare(strict_types=1);
 require_once dirname(__DIR__, 2) . '/private/includes/bootstrap.php';
 
 use CloudVault\AuthMiddleware;
+use CloudVault\RateLimiter;
 use CloudVault\Router;
 use CloudVault\ZipService;
 
 Router::requireMethod('POST', 'GET');
 $user = AuthMiddleware::requireAuth(false);
+
+$rate = RateLimiter::hit('zip_download', $user['id'], 30, 3600);
+if (!$rate['allowed']) {
+    http_response_code(429);
+    exit('Too many ZIP requests. Please try again later.');
+}
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     AuthMiddleware::requireCsrf(false);

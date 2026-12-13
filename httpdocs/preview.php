@@ -25,7 +25,11 @@ $downloadUrl = '';
 if (!empty($_GET['file']) && $currentUser !== null) {
     $file = FileService::get($currentUser['id'], (string) $_GET['file']);
     if ($file === null && ($currentUser['role'] ?? '') === 'admin' && !empty($_GET['owner'])) {
-        $file = FileService::get((string) $_GET['owner'], (string) $_GET['file']);
+        $ownerId = (string) $_GET['owner'];
+        $file = FileService::get($ownerId, (string) $_GET['file']);
+        if ($file !== null) {
+            \CloudVault\Logger::security('admin.file_previewed', ['owner_id' => $ownerId, 'file_id' => $file['id']], $currentUser['id']);
+        }
     }
     $downloadUrl = '/preview?file=' . rawurlencode((string) $_GET['file']) . '&raw=1&download=1';
 } elseif (!empty($_GET['token'])) {

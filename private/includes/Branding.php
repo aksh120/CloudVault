@@ -56,6 +56,22 @@ final class Branding
         if (!in_array($ext, ['png', 'jpg', 'jpeg', 'webp', 'ico'], true)) {
             return null;
         }
+        if (function_exists('finfo_open')) {
+            $finfo = @finfo_open(FILEINFO_MIME_TYPE);
+            $mime = $finfo ? (string) @finfo_file($finfo, $tmp) : '';
+            if ($finfo) {
+                @finfo_close($finfo);
+            }
+            $allowedMimes = ['image/png', 'image/jpeg', 'image/webp', 'image/x-icon', 'image/vnd.microsoft.icon'];
+            if ($mime !== '' && !in_array($mime, $allowedMimes, true)) {
+                return null;
+            }
+        }
+        if (in_array($ext, ['png', 'jpg', 'jpeg', 'webp'], true) && function_exists('getimagesize')) {
+            if (@getimagesize($tmp) === false) {
+                return null;
+            }
+        }
         $dir = CLOUDVAULT_PUBLIC . '/assets/images';
         if (!is_dir($dir)) {
             @mkdir($dir, 0755, true);
